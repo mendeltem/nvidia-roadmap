@@ -40,8 +40,10 @@ davon 2028.
 **[ki-ziele.html](https://mendeltem.github.io/nvidia-roadmap/ki-ziele.html)**:
 wofür das Wettrennen läuft. Ein interaktiver Technologiebaum mit greifbaren Zielen
 der KI-Forschung, von Expertenwissen über Simulatoren für Physik, Chemie, Biologie,
-Erde und Gehirn bis zu den Endzielen Langlebigkeitsmedizin, allgemeine
-Roboter-Intelligenz, Rohstoffe aus dem All, KI-Hacker und Realitätssimulator.
+Erde und Gehirn, Quantencomputer, Fusion, autonomes Fahren und automatisierte Nahrung
+bis zu den Endzielen selbstständig denkende KI, KI-Hacker, Realitätssimulator,
+Energie im Überfluss, Langlebigkeitsmedizin, Maschinenbewusstsein, allgemeine
+Roboter-Intelligenz, Nahrung von überall und Rohstoffe aus dem All.
 
 Jedes Ziel hat ein Kriterium, ab wann es erreicht ist, den Stand mit Quelle und Tier,
 was es möglich macht, den Vorteil für den Ersten, wie lange der Vorsprung hält, und die
