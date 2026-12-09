@@ -35,6 +35,20 @@ je Speicherart und die Investitionen, die die Klemme irgendwann lösen — SK hy
 hat die Sachanlagen-Zugänge von 8,3 auf 27,5 Bio KRW verdreifacht, geliefert wird
 davon 2028.
 
+## Die KI-Ziele
+
+**[ki-ziele.html](https://mendeltem.github.io/nvidia-roadmap/ki-ziele.html)**:
+wofür das Wettrennen läuft. Ein interaktiver Technologiebaum mit greifbaren Zielen
+der KI-Forschung, von Expertenwissen über Simulatoren für Physik, Chemie, Biologie,
+Erde und Gehirn bis zu den Endzielen Langlebigkeitsmedizin, allgemeine
+Roboter-Intelligenz, Rohstoffe aus dem All, KI-Hacker und Realitätssimulator.
+
+Jedes Ziel hat ein Kriterium, ab wann es erreicht ist, den Stand mit Quelle und Tier,
+was es möglich macht, den Vorteil für den Ersten, wie lange der Vorsprung hält, und die
+Staaten und Firmen, die vorne liegen. Dazu ein Rechner für die Spielregel: Teilnehmen
+lohnt, solange `C < p · V + D − (1 − p) · d`. Die Seite ist eine eigenständige Datei,
+die Daten stehen als Liste `KN` im Skript.
+
 ## Aufbau des Repos
 
     nvidia-roadmap.html   Inhaltsquelle (HTML-Fragment, ohne <html>/<head>/<body>)
