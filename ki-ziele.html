@@ -68,7 +68,11 @@ header.kopf{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40
   text-decoration:none;padding:.28rem .5rem;border-radius:3px}
 .kopf-in a:hover{color:var(--ink);background:var(--accent-ghost)}
 
-.hero{padding:clamp(2rem,5vw,3.4rem) 0 1.2rem}
+.hero{padding:clamp(.8rem,2vw,1.3rem) 0 .5rem}
+.hero h1{font-size:clamp(1.5rem,1rem + 1.8vw,2.5rem)}
+.einleitung{padding-top:clamp(2rem,5vw,3.4rem)}
+#baum-teil{padding-top:.3rem}
+#baum-teil > .wrap{max-width:1460px}
 h1{font-size:clamp(2rem,1.3rem + 3.2vw,3.8rem);text-transform:uppercase;
   font-variation-settings:"wght" 700,"wdth" 78}
 .lede{max-width:66ch;color:var(--ink-2);font-size:clamp(1rem,.95rem + .3vw,1.15rem);
@@ -135,6 +139,7 @@ section{padding-block:clamp(1.6rem,4vw,2.6rem)}
 .chip[aria-pressed="true"]{background:var(--hbm);border-color:var(--hbm);color:#fff}
 .chip small{color:inherit;opacity:.7}
 .leiste .label{margin-right:.2rem}
+.landzeile:empty{display:none}
 .landzeile{min-height:1.4em;font-size:.9rem;color:var(--ink-2);margin:.2rem 0 .7rem;max-width:90ch}
 .landzeile b{color:var(--ink)}
 .landzeile .klein{font-size:.82rem;color:var(--muted)}
@@ -143,7 +148,8 @@ section{padding-block:clamp(1.6rem,4vw,2.6rem)}
 .baum-rahmen{max-width:1460px;margin:0 auto;padding-inline:var(--pad)}
 .baum-huelle{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface);
   box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
-.baum{position:relative}
+.baum-mass{position:relative;overflow:hidden;margin:0 auto}
+.baum{position:relative;transform-origin:0 0}
 .band{position:absolute;left:0;border-top:1px solid var(--line-soft)}
 .band.b1{background:var(--surface)} .band.b0{background:var(--surface-2)}
 .band-n{position:absolute;left:10px;top:8px;width:86px;font-family:var(--font-mono);font-size:.64rem;
@@ -160,17 +166,14 @@ section{padding-block:clamp(1.6rem,4vw,2.6rem)}
 
 .kn{position:absolute;appearance:none;font:inherit;text-align:left;cursor:pointer;
   border:1.5px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);
-  padding:.32rem .5rem .3rem;display:flex;flex-direction:column;justify-content:space-between;gap:.15rem;
+  padding:.2rem .5rem;display:flex;flex-direction:column;justify-content:center;
   transition:opacity .15s,box-shadow .15s,transform .15s;box-shadow:0 1px 0 rgba(0,0,0,.04)}
 .kn:hover{transform:translateY(-1px)}
 .kn-t{font-family:var(--font-display);font-variation-settings:"wght" 650,"wdth" 88;font-size:.84rem;
   line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex-shrink:0}
-.kn-m{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);display:flex;align-items:center;
-  gap:.35rem;white-space:nowrap;overflow:hidden;letter-spacing:.02em}
-.kn-m .dot{width:.75em;height:.75em}
-.kn .end-l{position:absolute;right:.4rem;top:-.55rem;font-family:var(--font-mono);font-size:.52rem;
+.kn .end-l{position:absolute;right:.4rem;top:-.72rem;font-family:var(--font-mono);font-size:.52rem;
   letter-spacing:.1em;text-transform:uppercase;background:var(--accent-hot);color:#0b1206;padding:.05rem .3rem;border-radius:2px}
-.kn.end{border-width:2px;border-color:var(--accent)}
+.kn.end{border-width:2px;border-color:var(--accent);padding-block:.1rem}
 .kn.end .kn-t{font-size:.88rem;font-variation-settings:"wght" 750,"wdth" 86}
 
 /* Faerbung nach Stand */
@@ -181,7 +184,6 @@ section{padding-block:clamp(1.6rem,4vw,2.6rem)}
 .baum[data-modus="vorsprung"] .kn.d-langsam{background:var(--eng-dim);border-color:var(--eng)}
 .baum[data-modus="vorsprung"] .kn.d-mittel{background:var(--nand-dim);border-color:var(--nand)}
 .baum[data-modus="vorsprung"] .kn.d-schnell{background:var(--surface);border-color:var(--line)}
-.baum[data-modus="vorsprung"] .kn-m .dot{display:none}
 
 .baum.pfad .kn:not(.auf){opacity:.22}
 .baum.land:not(.pfad) .kn:not(.hat){opacity:.22}
@@ -271,7 +273,6 @@ footer{border-top:1px solid var(--line);padding-block:1.8rem 3rem;color:var(--mu
 footer .wrap{display:grid;gap:.7rem;max-width:84ch}
 footer strong{color:var(--ink-2)}
 .hinweis{font-family:var(--font-mono);font-size:.7rem;color:var(--muted);margin-top:.5rem}
-@media (max-width:700px){.nur-gross{display:none}}
 </style>
 </head>
 <body>
@@ -288,7 +289,43 @@ footer strong{color:var(--ink-2)}
 
 <div class="wrap hero">
   <p class="label">Technologiebaum &middot; Stand 09.12.2026</p>
-  <h1>Wofür das<br>Wettrennen läuft</h1>
+  <h1>Wofür das Wettrennen läuft</h1>
+</div>
+
+<section id="baum-teil">
+  <div class="wrap">
+    <div class="leiste">
+      <span class="label">Ansicht</span>
+      <div class="umschalter" role="group" aria-label="Ansicht">
+        <button type="button" data-ansicht="ganz" aria-pressed="true">Ganzer Baum</button>
+        <button type="button" data-ansicht="lesen" aria-pressed="false">Lesegröße</button>
+      </div>
+      <span class="label">Färben nach</span>
+      <div class="umschalter" role="group" aria-label="Färbung">
+        <button type="button" data-modus="stand" aria-pressed="true">Stand</button>
+        <button type="button" data-modus="vorsprung" aria-pressed="false">Vorsprung hält</button>
+      </div>
+    </div>
+    <div class="leiste">
+      <span class="label">Wer liegt vorne</span>
+      <div class="chips" id="laender" role="group" aria-label="Staat wählen"></div>
+    </div>
+    <p class="landzeile" id="landzeile" aria-live="polite"></p>
+  </div>
+  <div class="baum-rahmen">
+    <div class="baum-huelle" id="huelle" data-modus="stand">
+      <div class="baum-mass" id="mass"><div class="baum" id="baum" data-modus="stand"></div></div>
+    </div>
+    <div class="baum-fuss">
+      <span class="leg-stand"><span><i class="dot erreicht"></i>erreicht</span><span><i class="dot teilweise"></i>teilweise</span><span><i class="dot offen"></i>offen</span></span>
+      <span class="leg-vorsprung"><span><i class="sw lang"></i>Vorsprung hält lange: Fernbleiben kostet am meisten</span><span><i class="sw mittel"></i>mittel</span><span><i class="sw kurz"></i>kurz: lässt sich kaufen oder nachbauen</span></span>
+      <span><i class="ln"></i>braucht</span><span><i class="ln n"></i>führt zu</span>
+      <span>Maus über ein Ziel zeigt den Weg, ein Klick öffnet die Karte. Lesegröße: seitlich wischen oder scrollen.</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap einleitung">
   <p class="lede">Greifbare Ziele der KI-Forschung, je mit einem Kriterium, ab wann es erreicht ist,
   dem belegten Stand und den Staaten und Firmen, die vorne liegen. Die Simulatoren wachsen zusammen:
   der Bio-Chemie-Simulator führt zur Medizin von der Gen-Therapie bis zur Langlebigkeit, der
@@ -344,40 +381,6 @@ footer strong{color:var(--ink-2)}
   </div>
 </section>
 
-<section id="baum-teil">
-  <div class="wrap">
-    <div class="sec-kopf">
-      <p class="label">Der Baum</p>
-      <h2>Vom Expertenwissen zum Realitätssimulator</h2>
-      <p>Links die Grundlagen, rechts die Endziele. Mit der Maus über ein Ziel: grün leuchtet, was es braucht,
-      violett, wozu es führt. Ein Klick öffnet die Karte mit Kriterium, Stand, Quelle und dem Forschungsweg
-      dorthin.</p>
-    </div>
-    <div class="leiste">
-      <span class="label">Färben nach</span>
-      <div class="umschalter" role="group" aria-label="Färbung">
-        <button type="button" data-modus="stand" aria-pressed="true">Stand</button>
-        <button type="button" data-modus="vorsprung" aria-pressed="false">Vorsprung hält</button>
-      </div>
-    </div>
-    <div class="leiste">
-      <span class="label">Wer liegt vorne</span>
-      <div class="chips" id="laender" role="group" aria-label="Staat wählen"></div>
-    </div>
-    <p class="landzeile" id="landzeile" aria-live="polite"></p>
-  </div>
-  <div class="baum-rahmen">
-    <div class="baum-huelle" id="huelle" data-modus="stand">
-      <div class="baum" id="baum" data-modus="stand"></div>
-    </div>
-    <div class="baum-fuss">
-      <span class="leg-stand"><span><i class="dot erreicht"></i>erreicht</span><span><i class="dot teilweise"></i>teilweise</span><span><i class="dot offen"></i>offen</span></span>
-      <span class="leg-vorsprung"><span><i class="sw lang"></i>Vorsprung hält lange: Fernbleiben kostet am meisten</span><span><i class="sw mittel"></i>mittel</span><span><i class="sw kurz"></i>kurz: lässt sich kaufen oder nachbauen</span></span>
-      <span><i class="ln"></i>braucht</span><span><i class="ln n"></i>führt zu</span>
-      <span class="nur-gross">Der Baum ist breiter als der Bildschirm: seitlich wischen oder scrollen.</span>
-    </div>
-  </div>
-</section>
 
 <section class="wrap" id="ressourcen">
   <div class="sec-kopf">
@@ -427,10 +430,10 @@ footer strong{color:var(--ink-2)}
 <footer>
   <div class="wrap">
     <p><strong>Quellen.</strong> Je Ziel auf der Karte verlinkt: Nature, Science, NEJM, Nature Medicine,
-    Nature Methods, Science Robotics, PRX Energy, Chemistry of Materials, arXiv; FDA, DARPA, ECMWF, UK AI Security
+    Nature Methods, Science Robotics, Science (NorthPole), PRX Energy, Chemistry of Materials, arXiv; FDA, DARPA, ECMWF, UK AI Security
     Institute, NCSC, Nobelstiftung, Stanford AI Index, Epoch AI, METR; Firmenblogs von Google, OpenAI, Anthropic,
     Physical Intelligence, Loyal und BCG; für Weltraum, Drohnen und Bau NASA, JPL, CNSA, Universität Zürich, das japanische
-    Bauministerium MLIT, SpaceX und Fachpresse; für Quanten, Energie, Fahren und Nahrung Traffic Injury Prevention, Trends in
+    Bauministerium MLIT, SpaceX und Fachpresse; für neuromorphe Chips IBM, Intel und Sandia; für Quanten, Energie, Fahren und Nahrung Traffic Injury Prevention, Trends in
     Cognitive Sciences, Nature Communications, NIST, IEA, Lawrence Livermore, Berkeley Lab, IRENA, FAO, IIHS und
     Firmenangaben.</p>
     <p><strong>Verwandte Seiten.</strong> Die <a href="https://mendeltem.github.io/AI_Companys/nvidia-oekosystem.html#/de/beobachtung">Beobachtungsliste</a>
@@ -454,359 +457,366 @@ footer strong{color:var(--ink-2)}
 // vorne = [Code, wer], beob = Nummer in der Beobachtungsliste.
 const KN = [
 // Denken und Forschung
-{id:'a1',neu:'Ärztlicher, juristischer und technischer Rat für jeden, auch dort, wo es keine Fachleute gibt.',s:0,z:0,ast:'A',st:'erreicht',t:'Expertenwissen',
- k:'Sprachmodelle beantworten Fachfragen auf Doktoratsniveau besser als Fachleute (Test GPQA: Fachleute 65 %).',
- stand:'GPQA (2023): Fachleute 65 %, Laien mit Internet 34 %, GPT-4 39 %; führende Modelle liegen seit 2025 über den Fachleuten (eigene Kenntnis, nicht neu geprüft). Abstand bestes US-Modell zu bestem chinesischen in der Chatbot Arena: 9,3 % (Jan 2024), 1,7 % (Feb 2025), 2,7 % (März 2026).',
+{id:'a1',neu:'Fachrat für jeden, auch wo es keine Fachleute gibt.',s:0,z:0,ast:'A',st:'erreicht',t:'Expertenwissen',
+ k:'Sprachmodelle beantworten Fachfragen auf Doktoratsniveau besser als Fachleute.',
+ stand:'GPQA (2023): Fachleute 65 %, GPT-4 39 %; führende Modelle liegen seit 2025 darüber (eigene Kenntnis). Abstand USA zu China in der Chatbot Arena: 9,3 % (Januar 2024), 2,7 % (März 2026).',
  q:'Rein et al. 2023 (GPQA); Stanford AI Index 2025 und 2026',tier:'2',link:'https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance',
- v:'Fachwissen kostet fast nichts mehr. Wer die Modelle betreibt, setzt die Preise und sieht die Nachfrage.',
- d:'schnell',dg:'Chinesische Modelle liegen wenige Prozent zurück, viele mit offenen Gewichten. Der Vorsprung liegt im Betrieb der Rechenzentren, nicht im Wissen.',
+ v:'Fachwissen kostet fast nichts mehr; wer die Modelle betreibt, setzt die Preise.',
+ d:'schnell',dg:'China liegt wenige Prozent zurück, oft mit offenen Gewichten.',
  vorne:[['US','OpenAI, Google, Anthropic'],['CN','DeepSeek, Alibaba (Qwen), ByteDance']],b:[]},
-{id:'a5',neu:'Ganze Projekte laufen über Nacht durch; Firmen mit wenigen Menschen und vielen Agenten.',s:1,z:0,ast:'A',st:'teilweise',t:'Agent mit Arbeitswoche',
- k:'Agenten schaffen Aufgaben, für die Fachleute 40 Stunden brauchen, in der Hälfte der Fälle (METR-Zeithorizont 40 h).',
- stand:'METR (20.11.2026): bester Zeithorizont um 40 Stunden als Punktschätzung, mit sehr breitem Intervall (13 bis 2645 h); auf dem prüfbaren Teil der Aufgaben bis 27 h. Verdopplung etwa alle 3,6 Monate; 2025 waren es noch etwa 7 Monate.',
+{id:'a5',neu:'Ganze Projekte laufen über Nacht durch.',s:1,z:0,ast:'A',st:'teilweise',t:'Agent mit Arbeitswoche',
+ k:'Agenten schaffen in der Hälfte der Fälle Aufgaben, für die Fachleute 40 Stunden brauchen.',
+ stand:'METR (November 2026): Zeithorizont rund 40 Stunden, Intervall 13 bis 2645 h; Verdopplung etwa alle 3,6 Monate.',
  q:'METR, Fähigkeits-Update Q4 2026 (laut Suchergebnis)',tier:'2',link:'https://metr.org/blog/2026-11-20-q4-2026-capability-update/',
- v:'Ein Agent übernimmt ganze Projekte statt Einzelschritte; Voraussetzung dafür, dass KI selbst forscht und hackt.',
- d:'mittel',dg:'Die längsten Zeithorizonte haben wenige Labore; offene Modelle folgen mit Abstand.',
+ v:'Agenten übernehmen ganze Projekte statt Einzelschritte.',
+ d:'mittel',dg:'Wenige Labore vorn, offene Modelle folgen mit Abstand.',
  vorne:[['US','OpenAI, Anthropic, Google']],b:['a1']},
-{id:'a6',neu:'Forschung, die schneller wächst als die Zahl der Forscher.',s:3,z:0,ast:'A',st:'teilweise',t:'KI erforscht KI',
- k:'Agenten führen KI-Forschungsprojekte über Tage selbständig durch und schlagen menschliche Forscher bei gleicher Zeit.',
- stand:'RE-Bench (METR, Nov 2024): mit 2 Stunden erzielen Agenten etwa das Vierfache der Fachleute, mit 8 Stunden liegen Fachleute knapp vorn, mit 32 Stunden doppelt so hoch. OpenAI kündigte im Oktober 2025 einen KI-Forschungspraktikanten bis September 2026 und einen KI-Forscher bis März 2028 an und erklärte den Praktikanten im September 2026 für erreicht, nach eigener Definition.',
+{id:'a6',neu:'Forschung wächst schneller als die Zahl der Forscher.',s:3,z:0,ast:'A',st:'teilweise',t:'KI erforscht KI',
+ k:'Agenten führen KI-Forschungsprojekte über Tage selbstständig durch und schlagen menschliche Forscher bei gleicher Zeit.',
+ stand:'RE-Bench (METR, 2024): bei 2 Stunden sind Agenten etwa viermal besser als Fachleute, bei 32 Stunden Fachleute doppelt so gut. OpenAI erklärte seinen KI-Forschungspraktikanten im September 2026 für erreicht (eigene Definition), Ziel KI-Forscher März 2028.',
  q:'METR RE-Bench; OpenAI über TechCrunch',tier:'2 / 3',link:'https://arxiv.org/abs/2411.15114',
- v:'Der Knoten mit der stärksten Rückkopplung: wer ihn zuerst hat, beschleunigt alle anderen Ziele. Hier wäre die Asymmetrie am größten (Annahme).',
- d:'langsam',dg:'Läuft intern mit eigener Rechenleistung; die Ergebnisse werden kaum veröffentlicht (Annahme).',
+ v:'Stärkste Rückkopplung: wer es zuerst hat, beschleunigt alle anderen Ziele (Annahme).',
+ d:'langsam',dg:'Läuft intern, Ergebnisse werden kaum veröffentlicht (Annahme).',
  vorne:[['US','OpenAI, Google DeepMind, Anthropic']],b:['a5']},
-{id:'a7',neu:'Fragen, die nie bearbeitet wurden, weil sich kein Forscher dafür fand, werden beantwortet.',s:4,z:0,ast:'A',st:'teilweise',t:'KI-Forscher',
- k:'KI stellt selbständig Hypothesen auf, plant Experimente und wertet sie aus, und die Ergebnisse bestehen in begutachteten Hauptzeitschriften.',
- stand:'Google AI co-scientist (2025): vorgeschlagene Wirkstoffe gegen Leukämie (AML) und Ziele gegen Leberfibrose im Labor bestätigt. FutureHouse Robin (2025): Ripasudil als Kandidat gegen trockene Makuladegeneration, die Laborarbeit machten Menschen. Sakanas AI Scientist erschien in Nature (März 2026); ein ganz von KI geschriebener Beitrag bestand bisher nur eine Workshop-Begutachtung.',
+{id:'a7',neu:'Fragen, für die sich nie ein Forscher fand, werden beantwortet.',s:4,z:0,ast:'A',st:'teilweise',t:'KI-Forscher',
+ k:'KI stellt Hypothesen auf, plant und wertet Experimente aus; die Ergebnisse bestehen in Hauptzeitschriften.',
+ stand:'Google co-scientist (2025): Vorschläge gegen Leukämie und Leberfibrose im Labor bestätigt. Sakanas AI Scientist in Nature (März 2026); ein ganz von KI geschriebener Beitrag bestand bisher nur eine Workshop-Begutachtung.',
  q:'Google Research; FutureHouse; Nature',tier:'2 / 3',link:'https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/',
  v:'Forschung skaliert mit Rechenleistung statt mit Köpfen.',
- d:'mittel',dg:'Methoden werden veröffentlicht; der Vorsprung liegt bei Laboren mit Daten und Rechenleistung.',
+ d:'mittel',dg:'Methoden offen; Vorsprung bei Daten und Rechenleistung.',
  vorne:[['US','Google, FutureHouse'],['JP','Sakana AI']],b:['a6']},
 
 // Cyber
-{id:'h1',neu:'Alte Software, die niemand mehr prüft, wird durchsucht, bevor andere sie angreifen.',s:1,z:1,ast:'H',st:'erreicht',t:'Unbekannte Lücken finden',
- k:'KI findet eine bisher unbekannte, ausnutzbare Sicherheitslücke in weit verbreiteter Software; bestätigt und behoben.',
- stand:'Big Sleep (Google Project Zero und DeepMind): Lücke in SQLite im Oktober 2024, am selben Tag behoben. Juli 2025: nach Google erstmals eine Ausnutzung durch Angreifer vorab verhindert. August 2025: die ersten 20 gemeldeten Lücken.',
+{id:'h1',neu:'Alte Software wird durchsucht, bevor andere sie angreifen.',s:1,z:1,ast:'H',st:'erreicht',t:'Unbekannte Lücken finden',
+ k:'KI findet eine unbekannte, ausnutzbare Lücke in verbreiteter Software; bestätigt und behoben.',
+ stand:'Big Sleep (Google): Lücke in SQLite im Oktober 2024; im Juli 2025 erstmals eine Ausnutzung vorab verhindert; im August 2025 die ersten 20 gemeldeten Lücken.',
  q:'Google Project Zero; Fachpresse 2025',tier:'3',link:'https://projectzero.google/2024/10/from-naptime-to-big-sleep.html',
- v:'Wer Lücken zuerst findet, schließt die eigenen, bevor andere sie nutzen.',
- d:'mittel',dg:'Die Fähigkeit steckt in den großen Modellen und verbreitet sich mit ihnen.',
+ v:'Wer Lücken zuerst findet, schließt die eigenen zuerst.',
+ d:'mittel',dg:'Verbreitet sich mit den großen Modellen.',
  vorne:[['US','Google'],['UK','Google DeepMind']],b:['a1']},
 {id:'h3',neu:'Angriff und Abwehr ohne Personalgrenze.',s:4,z:1,ast:'H',st:'teilweise',t:'Ganze Operationen autonom',
- k:'Ein Agent führt eine Cyber-Operation von der Aufklärung bis zum Ziel weitgehend ohne Menschen durch.',
- stand:'Anthropic (Nov 2025): Spionagekampagne mit Claude Code gegen rund 30 Ziele, 80 bis 90 % der Arbeit durch KI, einer staatlich chinesischen Gruppe zugeordnet (Firmenangabe, von Fachleuten angezweifelt). UK AISI (2026): im April erstmals ein Modell, das eine simulierte Firmennetz-Übung mit 32 Schritten ganz löst; im Dezember lösen zwei OpenAI-Modelle die bislang schwerste Übung. Das NCSC sieht einen deutlichen Sprung, aber keinen Beleg, dass KI jede gehärtete Organisation verlässlich überwindet.',
+ k:'Ein Agent führt eine Cyber-Operation von der Aufklärung bis zum Ziel weitgehend allein durch.',
+ stand:'Anthropic (November 2025): Spionage gegen rund 30 Ziele, 80 bis 90 % der Arbeit durch KI (Firmenangabe, angezweifelt). UK AISI (2026): Modelle lösen simulierte Firmennetz-Übungen mit 32 Schritten. NCSC: deutlicher Sprung, aber kein Beleg gegen jede gehärtete Organisation.',
  q:'UK AI Security Institute; NCSC; Anthropic (laut Suchergebnis)',tier:'1a / 3',link:'https://aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities',
- v:'Angriffe skalieren mit Rechenleistung statt mit Fachleuten; wer sich verteidigen will, braucht dieselbe Fähigkeit.',
- d:'mittel',dg:'Was ein Spitzenmodell heute kann, können offene Modelle ein bis zwei Generationen später (Annahme).',
+ v:'Angriffe skalieren mit Rechenleistung; Verteidigung braucht dieselbe Fähigkeit.',
+ d:'mittel',dg:'Offene Modelle folgen ein bis zwei Generationen später (Annahme).',
  vorne:[['US','Anthropic, OpenAI (Modelle, laut UK AISI)']],b:['h1']},
-{id:'hq',neu:'Heute abgefangene Daten werden rückwirkend lesbar, von Staatsgeheimnissen bis Bankverkehr.',s:4,z:2,ast:'H',st:'offen',t:'Heutige Verschlüsselung gebrochen',
- k:'Ein Quantencomputer bricht RSA-2048 oder die heute übliche Kurven-Kryptografie in brauchbarer Zeit.',
- stand:'Nicht erreicht. Die Schätzungen sinken: Gidney (Preprint 2025) kommt für RSA-2048 auf weniger als 1 Million verrauschte Qubits und unter eine Woche, 2019 waren es noch 20 Millionen; 2026 nennen Hersteller noch weniger (nicht begutachtet). Gegenmaßnahme: NIST veröffentlichte im August 2024 die ersten quantensicheren Standards (FIPS 203 bis 205); angreifbare Verfahren gelten nach 2030 als veraltet und sind ab 2035 nicht mehr erlaubt (NIST IR 8547, laut Suchergebnis).',
+{id:'hq',neu:'Heute abgefangene Daten werden rückwirkend lesbar.',s:4,z:2,ast:'H',st:'offen',t:'Heutige Verschlüsselung gebrochen',
+ k:'Ein Quantencomputer bricht RSA-2048 oder heutige Kurven-Kryptografie in brauchbarer Zeit.',
+ stand:'Nicht erreicht. Gidney (Preprint 2025): RSA-2048 mit unter 1 Million Qubits in unter einer Woche, 2019 waren es 20 Millionen. NIST: quantensichere Standards seit August 2024, alte Verfahren ab 2035 nicht mehr erlaubt.',
  q:'NIST; Gidney, arXiv 2025',tier:'1a',link:'https://doi.org/10.6028/NIST.IR.8547',
- v:'Wer zuerst entschlüsseln kann, liest gespeicherte Daten der anderen rückwirkend mit; ein binäres Risiko für jeden, der nicht rechtzeitig umstellt.',
- d:'mittel',dg:'Der Vorsprung endet, wenn die Gegenseite umgestellt hat; früher abgefangene Daten bleiben lesbar.',
+ v:'Wer zuerst entschlüsselt, liest gespeicherte Daten der anderen; ein binäres Risiko für jeden, der nicht umstellt.',
+ d:'mittel',dg:'Endet mit der Umstellung; alte Mitschnitte bleiben lesbar.',
  vorne:[],b:['qc']},
 
 // Physik, Chemie und Quanten
-{id:'b1',neu:'Chemie, die bisher zu teuer zu rechnen war, wird Routine.',s:1,z:3,ast:'B',st:'teilweise',t:'Gelernte Kraftfelder',beob:46,
- k:'Gelernte Kraftfelder erreichen chemische Genauigkeit (etwa 1 kcal/mol) auch für Stoffe außerhalb der Trainingsdaten, zu einem Bruchteil der Kosten der Quantenchemie.',
- stand:'Rangliste Matbench Discovery: universelle gelernte Kraftfelder sagen die Stabilität von Kristallen gut voraus; chemische Genauigkeit außerhalb der Trainingsdaten ist offen (eigene Einschätzung).',
+{id:'b1',neu:'Chemie, die zu teuer zu rechnen war, wird Routine.',s:1,z:3,ast:'B',st:'teilweise',t:'Gelernte Kraftfelder',beob:46,
+ k:'Gelernte Kraftfelder erreichen chemische Genauigkeit auch außerhalb der Trainingsdaten, viel billiger als Quantenchemie.',
+ stand:'Matbench Discovery: universelle Modelle sagen die Stabilität von Kristallen gut voraus; Genauigkeit außerhalb der Trainingsdaten offen (eigene Einschätzung).',
  q:'Matbench Discovery (Riebesell et al., Nature Machine Intelligence 2025)',tier:'2',link:'https://janosh.github.io/matbench-discovery',
- v:'Chemie am Rechner statt im Labor; Baustein für Material, Wirkstoff und Physik-Simulator.',
+ v:'Chemie am Rechner statt im Labor.',
  d:'schnell',dg:'Viele Modelle mit offenen Gewichten.',
  vorne:[['US','Meta, Microsoft, Google'],['UK','Universität Cambridge (MACE)']],b:[]},
 {id:'f2',neu:'Labore, die nachts und am Wochenende forschen.',s:2,z:3,ast:'B',st:'teilweise',t:'Autonomes Labor',beob:52,
- k:'Ein Labor plant, führt aus und wertet Experimente ohne Menschen aus und lernt aus jedem Ergebnis.',
- stand:'A-Lab (Nature 2023): 41 von 58 Zielen in 17 Tagen, Neuheit bezweifelt (Leeman et al. 2024). Prein et al. (Preprint 2025): 7 von 16 Zielen in drei Tagen.',
+ k:'Ein Labor plant, führt aus und wertet Experimente ohne Menschen aus.',
+ stand:'A-Lab (Nature 2023): 41 von 58 Zielen in 17 Tagen, Neuheit bezweifelt. Preprint 2025: 7 von 16 Zielen in drei Tagen.',
  q:'Szymanski et al., Nature 2023',tier:'2',link:'https://doi.org/10.1038/s41586-023-06734-w',
- v:'Experimente rund um die Uhr; liefert die Daten, die die Simulatoren brauchen.',
- d:'langsam',dg:'Geräte, Betrieb und Fachleute lassen sich nicht herunterladen.',
+ v:'Experimente rund um die Uhr; liefert die Daten für die Simulatoren.',
+ d:'langsam',dg:'Geräte und Fachleute lassen sich nicht herunterladen.',
  vorne:[['US','Berkeley Lab']],b:['b1']},
-{id:'b3',neu:'Neue Werkstoffe kommen in Jahren statt Jahrzehnten in Produkte.',s:3,z:3,ast:'B',st:'offen',t:'Material im Labor bestätigt',beob:51,
- k:'Mehr als die Hälfte der vorhergesagten neuen Materialien entsteht im Labor und zeigt die vorhergesagte Eigenschaft.',
- stand:'A-Lab (Nature 2023): 41 von 58 Zielen hergestellt. Leeman et al. (PRX Energy 2024): etwa zwei Drittel davon wohl bekannte ungeordnete Varianten, also keine neuen Materialien.',
+{id:'b3',neu:'Neue Werkstoffe in Jahren statt Jahrzehnten.',s:3,z:3,ast:'B',st:'offen',t:'Material im Labor bestätigt',beob:51,
+ k:'Mehr als die Hälfte der vorhergesagten Materialien entsteht im Labor mit der vorhergesagten Eigenschaft.',
+ stand:'Von den 41 Materialien des A-Lab sind laut Leeman et al. (2024) etwa zwei Drittel wohl bekannte Varianten, also nicht neu.',
  q:'Leeman et al., PRX Energy 2024',tier:'2',link:'https://doi.org/10.1103/PRXEnergy.3.011002',
  v:'Erst die Bestätigung macht aus einer Liste ein Produkt.',
  d:'langsam',dg:'Braucht Labore, Synthese-Wissen und Fertigung.',
  vorne:[['US','Berkeley Lab']],b:['f2']},
-{id:'b5',neu:'Produkte werden am Rechner erfunden und getestet; führt zur Robotik und zum Abbau von Rohstoffen im All.',s:4,z:3,ast:'B',st:'offen',t:'Physik-Chemie-Simulator',
- k:'Ein Modell sagt Reaktionen, Materialeigenschaften und Herstellungswege so genau vorher, dass Laborversuche nur noch bestätigen.',
- stand:'Nicht erreicht; die Bausteine stehen links davon.',
+{id:'b5',neu:'Produkte werden am Rechner erfunden und getestet.',s:4,z:3,ast:'B',st:'offen',t:'Physik-Chemie-Simulator',
+ k:'Ein Modell sagt Reaktionen, Materialien und Herstellungswege so genau vorher, dass das Labor nur noch bestätigt.',
+ stand:'Nicht erreicht.',
  q:'',tier:'',link:'',
- v:'Jedes physische Produkt wird zuerst am Rechner entwickelt. Führt weiter zur Robotik: Roboter lernen in der Physik-Simulation.',
+ v:'Jedes physische Produkt entsteht zuerst am Rechner; Roboter lernen in der Simulation.',
  d:'langsam',dg:'Braucht die Datenschleife aus Laboren und Fabriken.',
  vorne:[],b:['b3','qc']},
-{id:'qd',neu:'Bessere Decoder sparen Qubits: dieselbe Zuverlässigkeit mit einer kleineren Maschine.',s:1,z:4,ast:'B',st:'teilweise',t:'KI dekodiert Quantenfehler',
- k:'Ein neuronaler Decoder korrigiert die Fehler eines großen Quantenprozessors in Echtzeit und genauer als die besten von Menschen entworfenen Verfahren.',
- stand:'AlphaQubit (Nature 2024) ist auf Daten von Googles Sycamore genauer als die besten bisherigen Decoder. Der Nachfolger hält auf aufgezeichneten Daten bis 241 Qubits mit unter 1 µs je Zyklus Schritt (Preprint, Dezember 2025); im geschlossenen Regelkreis auf echter Hardware läuft ein neuronaler Decoder bisher nur im kleinsten Code (Distanz 3, Preprint Mai 2026, laut Suchergebnis).',
+{id:'qd',neu:'Dieselbe Zuverlässigkeit mit einer kleineren Maschine.',s:1,z:4,ast:'B',st:'teilweise',t:'KI dekodiert Quantenfehler',
+ k:'Ein neuronaler Decoder korrigiert die Fehler eines großen Quantenprozessors in Echtzeit besser als bisherige Verfahren.',
+ stand:'AlphaQubit (Nature 2024): genauer als die besten bisherigen Decoder. Auf echter Hardware in Echtzeit bisher nur im kleinsten Code (Preprint 2026, laut Suchergebnis).',
  q:'Bausch et al., Nature 2024',tier:'2',link:'https://doi.org/10.1038/s41586-024-08148-8',
- v:'Weniger Qubits je logischem Qubit; die Maschine wird früher nützlich.',
- d:'schnell',dg:'Die Verfahren werden veröffentlicht; schnelle Spezialchips dafür nicht.',
+ v:'Weniger Qubits je logischem Qubit.',
+ d:'schnell',dg:'Verfahren offen, schnelle Spezialchips nicht.',
  vorne:[['UK','Google DeepMind'],['US','Google Quantum AI, IBM']],b:[]},
-{id:'qc',neu:'Exakte Chemie für Katalysatoren, Batterien und Wirkstoffe; zugleich das Ende heutiger Verschlüsselung.',s:3,z:4,ast:'B',st:'offen',t:'Fehlerkorrigierter Quantencomputer',
- k:'Ein fehlerkorrigierter Quantencomputer löst eine nützliche Aufgabe, etwa in der Chemie, die klassische Rechner einschließlich KI nicht schaffen, und das Ergebnis ist unabhängig bestätigt.',
- stand:'Nicht erreicht. Fehlerkorrektur unter der Schwelle gelang Google Willow (Nature 2025, 101 Qubits) und danach USTC in China. Quantinuum meldet 48 fehlerkorrigierte logische Qubits (Helios, Firmenangabe). Googles „Quantum Echoes“ (Nature, Oktober 2025) beansprucht einen 13 000-fachen Vorsprung, ist aber umstritten; die Chemie-Anwendung war ein Machbarkeitstest an kleinen Molekülen. Ob die Quantenchemie überhaupt einen allgemeinen exponentiellen Vorteil bietet, ist offen (Lee et al., Nat Commun 2023). Fahrpläne: IBM Starling 2029 mit 200 logischen Qubits, Quantinuum Apollo 2029 (Firmenangaben).',
+{id:'qc',neu:'Exakte Chemie für Katalysatoren, Batterien und Wirkstoffe.',s:3,z:4,ast:'B',st:'offen',t:'Fehlerkorrigierter Quantencomputer',
+ k:'Ein fehlerkorrigierter Quantencomputer löst eine nützliche Aufgabe, die klassische Rechner samt KI nicht schaffen, unabhängig bestätigt.',
+ stand:'Nicht erreicht. Fehlerkorrektur unter der Schwelle: Google Willow (Nature 2025), danach USTC. Googles Anspruch „Quantum Echoes“ (2025) ist umstritten; ob Quantenchemie allgemein exponentiell profitiert, ist offen (Lee et al. 2023). Ziel bei IBM und Quantinuum: 2029.',
  q:'Lee et al., Nat Commun 2023; Google, Quantinuum, IBM (laut Suchergebnis)',tier:'2',link:'https://doi.org/10.1038/s41467-023-37587-6',
- v:'Exakte Referenzdaten für den Physik-Chemie-Simulator; und wer ihn zuerst hat, kann fremde Verschlüsselung brechen.',
- d:'mittel',dg:'Hardware, Kühlung und Fertigung sind schwer zu kopieren; China baut parallel.',
+ v:'Exakte Daten für den Chemie-Simulator; und fremde Verschlüsselung brechen.',
+ d:'mittel',dg:'Schwer zu kopieren; China baut parallel.',
  vorne:[['US','Google, IBM, Quantinuum, QuEra'],['CN','USTC']],b:['qd']},
-{id:'en2',neu:'Speicher und Katalysatoren, die Wind und Sonne rund um die Uhr nutzbar und Wasserstoff bezahlbar machen.',s:4,z:4,ast:'B',st:'offen',t:'Energiematerialien aus dem Rechner',
- k:'Ein mit KI gefundenes Material für Batterien, Solarzellen oder Katalysatoren geht in Serienfertigung und ist besser oder billiger als das bisherige.',
- stand:'Nicht erreicht: kein mit KI gefundenes Batterie-, Solar- oder Katalysatormaterial in Serienfertigung gefunden. Microsoft und PNNL siebten 2024 rund 32,6 Millionen Kandidaten in etwa 80 Stunden auf 18 und bauten einen Prototyp mit einem Elektrolyten, der rund 70 % weniger Lithium braucht (Firmenangabe). Die Preise fielen bisher durch Massenfertigung: Solarstrom wurde von 2010 bis 2024 um 90 % billiger (IRENA); Batteriepacks wurden 2026 wieder teurer, 117 Dollar je kWh (BNEF).',
+{id:'en2',neu:'Speicher und Katalysatoren für Strom rund um die Uhr und billigen Wasserstoff.',s:4,z:4,ast:'B',st:'offen',t:'Energiematerialien aus dem Rechner',
+ k:'Ein mit KI gefundenes Batterie-, Solar- oder Katalysatormaterial geht in Serie und ist besser oder billiger.',
+ stand:'Nicht erreicht. Microsoft und PNNL fanden 2024 in 80 Stunden einen Elektrolyten mit rund 70 % weniger Lithium, nur als Prototyp (Firmenangabe). Preise fielen bisher durch Massenfertigung; Batteriepacks wurden 2026 wieder teurer (BNEF).',
  q:'Microsoft; IRENA; BNEF (laut Suchergebnis)',tier:'3',link:'https://about.bnef.com/insights/clean-energy/lithium-ion-battery-pack-prices/',
- v:'Billigere Speicher und Katalysatoren; der Vorteil landet bei dem, der die Fabriken hat.',
- d:'mittel',dg:'Materialien werden veröffentlicht; die Fertigung von Batterien und Solarzellen sitzt heute vor allem in China (eigene Einschätzung).',
+ v:'Der Vorteil landet bei dem, der die Fabriken hat.',
+ d:'mittel',dg:'Fertigung sitzt vor allem in China (eigene Einschätzung).',
  vorne:[['US','Microsoft, PNNL, Google DeepMind'],['CN','CATL, LONGi (Fertigung)']],b:['b3']},
 
 // Erde und Energie
-{id:'e1',neu:'Warnung vor Unwettern für jedes Dorf, auch dort, wo es keinen Wetterdienst gibt.',s:1,z:5,ast:'E',st:'erreicht',t:'Wettervorhersage',
- k:'Ein KI-Modell schlägt das beste physikalische Modell bei der Mittelfrist-Vorhersage und läuft im operativen Dienst.',
- stand:'GraphCast (Science 2023): besser als die genauesten operativen Systeme bei 90 % von 1380 Zielen. GenCast (Nature 2024): besser als das ECMWF-Ensemble bei 97,2 % von 1320 Zielen. ECMWF betreibt sein KI-Modell AIFS seit 25.02.2025 operativ, das KI-Ensemble seit 01.07.2025.',
+{id:'e1',neu:'Unwetterwarnung für jedes Dorf, auch ohne Wetterdienst.',s:1,z:5,ast:'E',st:'erreicht',t:'Wettervorhersage',
+ k:'Ein KI-Modell schlägt das beste physikalische Modell in der Mittelfrist und läuft im Dienst.',
+ stand:'GraphCast (2023): besser bei 90 % von 1380 Zielen; GenCast (2024): bei 97,2 % von 1320. ECMWF betreibt sein KI-Modell AIFS seit Februar 2025 operativ.',
  q:'Price et al., Nature 2024; ECMWF',tier:'1a / 2',link:'https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational',
- v:'Bessere Vorhersage für einen Bruchteil der Rechenkosten: Landwirtschaft, Energie, Katastrophenschutz.',
- d:'schnell',dg:'Modelle und Daten sind großteils offen; ECMWF teilt mit seinen Mitgliedstaaten.',
+ v:'Bessere Vorhersage für einen Bruchteil der Rechenkosten.',
+ d:'schnell',dg:'Modelle und Daten großteils offen.',
  vorne:[['EU','ECMWF'],['UK','Google DeepMind'],['US','Google DeepMind, NVIDIA'],['CN','Huawei (Pangu-Weather)']],b:[]},
 {id:'e4',neu:'Wasser, Ernten und Katastrophen für ganze Länder planbar.',s:4,z:5,ast:'E',st:'teilweise',t:'Erde-Simulator',
- k:'Ein digitaler Zwilling der Erde mit Kilometer-Auflösung sagt Extremereignisse, Wasser und Ernten verlässlich vorher.',
- stand:'Destination Earth (EU, ECMWF): System seit 10.06.2024 in Betrieb, die ersten zwei Zwillinge (Extremereignisse, Klimaanpassung) für ausgewählte Nutzer.',
+ k:'Ein digitaler Zwilling der Erde mit Kilometer-Auflösung sagt Extreme, Wasser und Ernten verlässlich vorher.',
+ stand:'Destination Earth (EU) seit Juni 2024 in Betrieb, erste Zwillinge für ausgewählte Nutzer.',
  q:'ECMWF Destination Earth',tier:'1a',link:'https://destine.ecmwf.int/news/destination-earth-system-launched/',
  v:'Ressourcen- und Katastrophenplanung für ganze Staaten.',
- d:'mittel',dg:'Öffentlich finanziert und geteilt, aber an Großrechner gebunden.',
+ d:'mittel',dg:'Öffentlich, aber an Großrechner gebunden.',
  vorne:[['EU','Destination Earth'],['US','NVIDIA (Earth-2)']],b:['e1']},
-{id:'e3',neu:'Fusionsstrom: Energie im Überfluss für Rechenzentren und Industrie.',s:1,z:6,ast:'E',st:'teilweise',t:'Fusionsplasma steuern',
- k:'KI hält das Plasma in einem Fusionsreaktor stabil, auch in Formen und Zuständen, die herkömmliche Regler nicht schaffen.',
- stand:'TCV (Nature 2022, EPFL und DeepMind): Plasmaformen per Verstärkungslernen gesteuert, auch zwei Plasmen zugleich. DIII-D (Nature 2024, Princeton): KI vermeidet Reißinstabilitäten vorausschauend. KSTAR und DIII-D (Nature Communications 2024): höchste Leistung ohne schädliche Randausbrüche.',
+{id:'e3',neu:'Der Weg zum Fusionsstrom wird kürzer.',s:1,z:6,ast:'E',st:'teilweise',t:'Fusionsplasma steuern',
+ k:'KI hält das Plasma stabil, auch in Zuständen, die herkömmliche Regler nicht schaffen.',
+ stand:'TCV (Nature 2022): Plasmaformen per Verstärkungslernen gesteuert. DIII-D (Nature 2024): KI vermeidet Instabilitäten vorausschauend.',
  q:'Degrave et al., Nature 2022; Seo et al., Nature 2024',tier:'2',link:'https://doi.org/10.1038/s41586-021-04301-9',
- v:'Fusion braucht Steuerung in Millisekunden; wer sie beherrscht, verkürzt den Weg zum Kraftwerk.',
- d:'mittel',dg:'Methoden veröffentlicht, aber nur wenige Anlagen weltweit, um sie zu erproben.',
+ v:'Fusion braucht Steuerung in Millisekunden.',
+ d:'mittel',dg:'Methoden offen, aber wenige Anlagen zum Erproben.',
  vorne:[['CH','EPFL'],['UK','Google DeepMind'],['US','Princeton, PPPL, General Atomics'],['KR','KSTAR']],b:[]},
-{id:'ef3',neu:'Grundlaststrom ohne Brennstoffimporte und ohne CO₂.',s:3,z:6,ast:'E',st:'offen',t:'Strom aus Fusion',
- k:'Ein Fusionskraftwerk speist dauerhaft mehr Strom ins Netz ein, als die ganze Anlage verbraucht.',
- stand:'Nicht erreicht; niemand hat bisher Netto-Strom aus Fusion erzeugt. KI hilft beim Entwurf: Google DeepMind und Commonwealth Fusion Systems bereiten seit Oktober 2025 mit dem Simulator TORAX den Start von SPARC vor. Rekorde: NIF 8,6 MJ aus 2,08 MJ Laserenergie (Gewinn 4,13, April 2025), die Laser ziehen aber ein Vielfaches davon aus dem Netz; JET 69 MJ in rund 5 Sekunden (2023); WEST 1337 Sekunden Plasma (Februar 2025). SPARC (USA) soll 2027 erstes Plasma zeigen, BEST (China) Ende 2027 fertig sein; Helion hat Microsoft Strom ab 2028 zugesagt (alles Zielangaben, laut Suchergebnis).',
+{id:'ef3',neu:'Grundlaststrom ohne Brennstoffimporte und CO₂.',s:3,z:6,ast:'E',st:'offen',t:'Strom aus Fusion',
+ k:'Ein Fusionskraftwerk speist dauerhaft mehr Strom ein, als es verbraucht.',
+ stand:'Nicht erreicht. Rekord NIF: 8,6 MJ aus 2,08 MJ Laserenergie (April 2025), die Laser brauchen aber ein Vielfaches. Der KI-Simulator TORAX bereitet SPARC vor, erstes Plasma geplant 2027.',
  q:'Lawrence Livermore National Laboratory; ITER; Fachpresse',tier:'1a',link:'https://annual.llnl.gov/sites/annual/files/2026-02/llnlannual25-3-national-ignition-facility.pdf',
- v:'Wer es zuerst baut, exportiert Kraftwerke und ist unabhängig von Brennstoffimporten.',
- d:'langsam',dg:'Kraftwerke, Magnete und Lieferketten brauchen Jahre.',
+ v:'Wer es zuerst baut, exportiert Kraftwerke.',
+ d:'langsam',dg:'Kraftwerke und Lieferketten brauchen Jahre.',
  vorne:[['US','Commonwealth Fusion Systems, Helion, LLNL'],['CN','BEST, EAST'],['EU','ITER'],['DE','Wendelstein 7-X']],b:['e3']},
-{id:'en1',neu:'Mehr Wind und Sonne im selben Netz; neue Anlagen in Monaten statt Jahren am Netz.',s:2,z:7,ast:'E',st:'teilweise',t:'KI steuert das Stromnetz',
- k:'Netzbetreiber steuern Erzeugung, Speicher und Verbrauch in Echtzeit mit KI, nicht nur als Beratung, und schließen neue Anlagen deutlich schneller an.',
- stand:'Vorhersage ja: Der britische Netzbetreiber NESO nutzt seit November 2025 eine KI-Solarprognose im Kontrollraum (Firmenangabe: 2,8-mal genauer). Steuerung kaum: Swissgrid automatisiert den Abruf von Regelenergie unter Aufsicht; laut IEA berät KI im Kontrollraum meist nur. Der Engpass ist der Anschluss: In den USA warteten Ende 2025 rund 2061 GW auf einen Netzanschluss, im Median über 5 Jahre bis zum Betrieb (Berkeley Lab).',
+{id:'en1',neu:'Mehr Wind und Sonne im selben Netz, schnellere Anschlüsse.',s:2,z:7,ast:'E',st:'teilweise',t:'KI steuert das Stromnetz',
+ k:'Netzbetreiber steuern Erzeugung, Speicher und Verbrauch in Echtzeit mit KI und schließen Anlagen schneller an.',
+ stand:'Vorhersage ja (NESO, Großbritannien, seit 2025), Steuerung kaum; laut IEA berät KI meist nur. Engpass Anschluss: In den USA warten rund 2061 GW, im Median über 5 Jahre (Berkeley Lab).',
  q:'Berkeley Lab; IEA; Open Climate Fix (laut Suchergebnis)',tier:'1a',link:'https://emp.lbl.gov/queues',
- v:'Bestehende Netze tragen mehr; Rechenzentren und Fabriken kommen schneller ans Netz.',
- d:'mittel',dg:'Software verbreitet sich schnell; Netze, Genehmigungen und Transformatoren nicht.',
+ v:'Bestehende Netze tragen mehr.',
+ d:'mittel',dg:'Software ist schnell, Netze und Transformatoren nicht.',
  vorne:[['UK','NESO, Open Climate Fix'],['CH','Swissgrid'],['US','PJM, Google']],b:['e1']},
 
 // Biologie und Medizin
-{id:'c1',neu:'Jedes Protein der Natur verstanden; Grundlage für Medikamente gegen Krankheiten, an denen nie geforscht wurde.',s:1,z:8,ast:'C',st:'erreicht',t:'Proteinstruktur',
- k:'Die Struktur eines Proteins wird aus seiner Sequenz so genau vorhergesagt wie im Experiment.',
- stand:'AlphaFold 2 (2020). Nobelpreis für Chemie 2024 an Demis Hassabis und John Jumper für die Strukturvorhersage und an David Baker für das Protein-Design.',
+{id:'c1',neu:'Jedes Protein der Natur verstanden.',s:1,z:8,ast:'C',st:'erreicht',t:'Proteinstruktur',
+ k:'Die Struktur eines Proteins wird aus der Sequenz so genau vorhergesagt wie im Experiment.',
+ stand:'AlphaFold 2 (2020); Chemie-Nobelpreis 2024 an Hassabis, Jumper und Baker.',
  q:'Nobelstiftung 2024',tier:'1a',link:'https://www.nobelprize.org/prizes/chemistry/2024/press-release/',
  v:'Grundlage für Wirkstoff- und Protein-Design.',
- d:'schnell',dg:'Strukturdatenbank frei, offene Nachbauten.',
+ d:'schnell',dg:'Datenbank frei, offene Nachbauten.',
  vorne:[['UK','Google DeepMind'],['US','Google DeepMind, Baker Lab (Seattle)']],b:[]},
 {id:'c4',neu:'Mehr Medikamente gegen Krankheiten, die als unheilbar gelten.',s:3,z:8,ast:'C',st:'teilweise',t:'KI-Wirkstoff in der Klinik',beob:50,
  k:'Ein von KI gefundener und entworfener Wirkstoff wird zugelassen.',
- stand:'BCG (Ende 2023): Phase I 21 von 24 erfolgreich, Phase II 4 von 10. Rentosertib (Insilico): Phase IIa mit 71 Patienten in China, Lungenfunktion +98 ml gegen −20 ml unter Placebo (Nature Medicine 2025); seit Juli 2026 Phase III mit 320 Patienten in China. Bis Ende 2026 ist kein KI-Wirkstoff zugelassen.',
+ stand:'BCG (2023): Phase II 4 von 10 erfolgreich. Rentosertib (Insilico): Phase IIa mit 71 Patienten erfolgreich (Nature Medicine 2025), seit Juli 2026 Phase III. Bis Ende 2026 kein KI-Wirkstoff zugelassen.',
  q:'Xu et al., Nature Medicine 2025; Fachpresse 2026',tier:'2 / 3',link:'https://doi.org/10.1038/s41591-025-03743-2',
- v:'Kürzere und billigere Entwicklung; wer die Plattform hat, bringt mehr Medikamente durch.',
- d:'langsam',dg:'Studien dauern Jahre und sind an Patienten und Kliniken gebunden.',
+ v:'Kürzere, billigere Entwicklung.',
+ d:'langsam',dg:'Studien dauern Jahre.',
  vorne:[['CN','Insilico Medicine (Studien in China)'],['US','Insilico Medicine (Sitz Boston)']],b:['c1']},
-{id:'c6',neu:'Krankheiten löschen, die heute niemand für behandelbar hält.',s:4,z:8,ast:'C',st:'offen',t:'Bio-Chemie-Simulator',
- k:'Ein virtueller Patient sagt Wirkung und Nebenwirkung eines Wirkstoffs im Menschen so genau vorher, dass Behörden einen Teil der Studien durch Simulation ersetzen.',
- stand:'Nicht erreicht; die Bausteine stehen links davon.',
+{id:'c6',neu:'Krankheiten löschen, die niemand für behandelbar hält.',s:4,z:8,ast:'C',st:'offen',t:'Bio-Chemie-Simulator',
+ k:'Ein virtueller Patient sagt Wirkung und Nebenwirkung so genau vorher, dass Behörden Studien teils durch Simulation ersetzen.',
+ stand:'Nicht erreicht.',
  q:'',tier:'',link:'',
- v:'Medikamente in Monaten statt Jahrzehnten; führt weiter zur Gen- und Langlebigkeitsmedizin.',
+ v:'Medikamente in Monaten statt Jahrzehnten.',
  d:'langsam',dg:'Braucht Patientendaten und Zulassung.',
  vorne:[],b:['c3','c4']},
-{id:'c3',neu:'Krebs und Erbkrankheiten Zelle für Zelle am Rechner verstehen.',s:3,z:9,ast:'C',st:'offen',t:'Virtuelle Zelle',beob:48,
- k:'Ein Modell sagt vorher, wie eine menschliche Zelle auf eine genetische Störung oder einen Wirkstoff reagiert, und schlägt dabei einfache Vergleichsmodelle.',
- stand:'Ahlmann-Eltze, Huber und Anders (Nature Methods 2025): keines von fünf Grundmodellen und zwei weiteren Deep-Learning-Modellen schlägt einfache lineare Baselines. Virtual Cell Challenge 2025 (Arc Institute, über 1200 Teams): die Modelle schlagen naive Baselines noch nicht durchgehend.',
+{id:'c3',neu:'Krebs und Erbkrankheiten Zelle für Zelle am Rechner.',s:3,z:9,ast:'C',st:'offen',t:'Virtuelle Zelle',beob:48,
+ k:'Ein Modell sagt vorher, wie eine Zelle auf eine genetische Störung reagiert, besser als einfache Vergleichsmodelle.',
+ stand:'Nature Methods 2025: kein Grundmodell schlägt einfache lineare Vergleichsmodelle. Virtual Cell Challenge 2025: noch nicht durchgehend.',
  q:'Ahlmann-Eltze et al., Nature Methods 2025; Arc Institute',tier:'2 / 3',link:'https://doi.org/10.1038/s41592-025-02772-6',
- v:'Tausende Zellversuche am Rechner; Grundlage für Organ- und Patientenmodelle.',
- d:'mittel',dg:'Die Daten sind teuer, werden aber oft geteilt.',
+ v:'Tausende Zellversuche am Rechner.',
+ d:'mittel',dg:'Daten teuer, oft geteilt.',
  vorne:[['US','Arc Institute, Chan Zuckerberg'],['CN','Universität Sichuan (Platz 2, 2025)'],['DE','EMBL und Universität Heidelberg (Prüfstein)']],b:['c1']},
 {id:'c7',neu:'Erbkrankheiten heilen statt lindern, auch die seltensten.',s:4,z:9,ast:'C',st:'teilweise',t:'Gen-Medizin nach Maß',
- k:'Für eine Erbkrankheit wird in Wochen eine passende Gen-Editierung mit KI-Hilfe entworfen, geprüft und gegeben, als zugelassene Plattform statt als Einzelfall.',
- stand:'Casgevy: erste zugelassene CRISPR-Therapie (Vereinigtes Königreich November 2023, USA 08.12.2023). 2025 erste maßgeschneiderte Basen-Editierung bei einem Säugling mit CPS1-Mangel, Gaben mit etwa 7 und 8 Monaten (NEJM). FDA-Rahmen „plausible mechanism“ für Einzelfall-Therapien: NEJM November 2025, Entwurf einer Leitlinie Februar 2026.',
+ k:'Für eine Erbkrankheit wird in Wochen eine passende Gen-Editierung entworfen und gegeben, als Plattform statt Einzelfall.',
+ stand:'Casgevy: erste zugelassene CRISPR-Therapie (2023). 2025 erste maßgeschneiderte Basen-Editierung bei einem Säugling (NEJM). FDA-Leitlinie für Einzelfall-Therapien im Entwurf (Februar 2026).',
  q:'Musunuru et al., NEJM 2025; FDA',tier:'1a / 2',link:'https://doi.org/10.1056/NEJMoa2504747',
- v:'Tausende seltene Erbkrankheiten werden behandelbar; wer die Plattform zuerst zulässt, wird Behandlungsort der Welt.',
- d:'langsam',dg:'Zulassung, Herstellung und Fachzentren lassen sich nicht kaufen.',
+ v:'Wer die Plattform zuerst zulässt, wird Behandlungsort der Welt.',
+ d:'langsam',dg:'Zulassung und Fachzentren lassen sich nicht kaufen.',
  vorne:[['US','Vertex, CHOP und Penn, FDA'],['CH','CRISPR Therapeutics'],['UK','MHRA (erste Zulassung)']],b:['c3']},
 
 // Gehirn und Bewusstsein
 {id:'d1',neu:'Das Gehirn verstehen wie eine Schaltung.',s:1,z:10,ast:'D',st:'teilweise',t:'Schaltplan des Gehirns',
- k:'Vollständiger Schaltplan eines Säugetiergehirns (Maus) auf Ebene der Synapsen.',
- stand:'Fruchtfliege vollständig (FlyWire, Nature 2024): 139 255 Neuronen, 50 Mio. Synapsen. Maus: Sehrinde mit über 200 000 Zellen und 0,5 Mrd. Synapsen (MICrONS, Nature 2025).',
+ k:'Vollständiger Schaltplan eines Mäusegehirns auf Ebene der Synapsen.',
+ stand:'Fruchtfliege vollständig: 139 255 Neuronen (FlyWire, 2024). Maus: Teil der Sehrinde mit über 200 000 Zellen (MICrONS, 2025).',
  q:'Dorkenwald et al., Nature 2024; MICrONS, Nature 2025',tier:'2',link:'https://doi.org/10.1038/s41586-024-07558-y',
- v:'Grundlage für Gehirnmodelle, Neurologie und neue KI-Architekturen.',
- d:'mittel',dg:'Die Daten sind meist offen, Mikroskopie und Rechenleistung teuer.',
+ v:'Grundlage für Gehirnmodelle und neue KI.',
+ d:'mittel',dg:'Daten meist offen, Mikroskopie teuer.',
  vorne:[['US','Princeton, Allen Institute, Janelia'],['UK','Universität Cambridge']],b:[]},
-{id:'d3',neu:'Gedächtnis, Depression und Demenz werden berechenbar; Schnittstellen zwischen Gehirn und Maschine.',s:4,z:10,ast:'D',st:'offen',t:'Gehirn-Simulator',
- k:'Ein Modell des ganzen Mäusegehirns sagt Aktivität und Verhalten vorher; ein Schritt zum menschlichen Gehirn.',
+{id:'d3',neu:'Gedächtnis, Depression und Demenz werden berechenbar.',s:4,z:10,ast:'D',st:'offen',t:'Gehirn-Simulator',
+ k:'Ein Modell des ganzen Mäusegehirns sagt Aktivität und Verhalten vorher.',
  stand:'Nicht erreicht.',
  q:'',tier:'',link:'',
- v:'Psychiatrie und Neurologie werden berechenbar; Schnittstellen zwischen Gehirn und Computer; neue KI.',
- d:'mittel',dg:'Grundlagenforschung, meist offen veröffentlicht.',
- vorne:[],b:['d1']},
-{id:'dt',neu:'Wache Patienten im scheinbaren Koma werden erkannt; eine Grundlage, um über Bewusstsein in Maschinen zu entscheiden.',s:3,z:11,ast:'D',st:'teilweise',t:'Bewusstsein messen',
- k:'Ein Test erkennt Bewusstsein unabhängig vom sichtbaren Verhalten, ist über konkurrierende Theorien hinweg bestätigt und wird in der Klinik eingesetzt.',
- stand:'Bei 60 von 241 Patienten ohne sichtbare Reaktion auf Ansprache (25 %) zeigten fMRT oder EEG, dass sie Aufgaben im Kopf ausführen (NEJM 2024). Der vorregistrierte direkte Vergleich der zwei führenden Theorien, Global Workspace und Integrated Information, mit 256 Probanden stützte Teile beider und widersprach Kernaussagen beider (Nature 2025).',
+ v:'Psychiatrie, Gehirn-Schnittstellen und neue KI.',
+ d:'mittel',dg:'Grundlagenforschung, meist offen.',
+ vorne:[],b:['d1','nm']},
+{id:'dt',neu:'Wache Patienten im scheinbaren Koma werden erkannt.',s:3,z:11,ast:'D',st:'teilweise',t:'Bewusstsein messen',
+ k:'Ein Test erkennt Bewusstsein unabhängig vom Verhalten, über Theorien hinweg bestätigt und in der Klinik.',
+ stand:'25 % der Patienten ohne sichtbare Reaktion führen laut fMRT oder EEG Aufgaben im Kopf aus (NEJM 2024). Der direkte Test der zwei führenden Theorien bestätigte keine ganz (Nature 2025).',
  q:'Bodien et al., NEJM 2024; Cogitate Consortium, Nature 2025',tier:'2',link:'https://doi.org/10.1056/NEJMoa2400645',
- v:'Bessere Diagnose bei Hirnverletzung; wer Bewusstsein messen kann, prägt die Regeln für Patienten und für Maschinen.',
- d:'schnell',dg:'Theorien und Tests werden offen veröffentlicht; ein Vorsprung entsteht kaum.',
+ v:'Bessere Diagnose; Grundlage für Regeln bei Patienten und Maschinen.',
+ d:'schnell',dg:'Offen veröffentlicht; kaum Vorsprung.',
  vorne:[['US','Mass General Brigham'],['DE','Max-Planck-Institut Frankfurt'],['NL','Donders-Institut']],b:['d1']},
+{id:'nm',neu:'KI mit einem Bruchteil des Stroms, in Sensoren, Robotern und Rechenzentren.',s:1,z:11,ast:'D',st:'teilweise',t:'Neuromorphe Chips',
+ k:'Chips nach dem Vorbild des Gehirns rechnen große KI-Modelle in Serie mit mindestens zehnmal weniger Energie als die besten GPUs.',
+ stand:'IBM NorthPole (Science 2023): bei Bilderkennung 25-mal energieeffizienter als eine GPU gleicher Fertigungsstufe. Intel Hala Point (2024): 1,15 Milliarden Neuronen, ein Forschungssystem (Firmenangabe). Erste Kleinserien 2026 (BrainChip, laut Suchergebnis); für große Sprachmodelle nicht belegt.',
+ q:'Modha et al., Science 2023; Kudithipudi et al., Nature 2025; Intel 2024',tier:'2 / 3',link:'https://doi.org/10.1126/science.adh1174',
+ v:'KI läuft, wo Strom knapp ist; Rechenzentren brauchen weniger Kraftwerke.',
+ d:'mittel',dg:'Chipentwurf und Fertigung; Methoden offen.',
+ vorne:[['US','Intel, IBM'],['DE','SpiNNcloud (TU Dresden)']],b:[]},
 
 // Roboter, Fahren und Produktion
-{id:'f0',neu:'Unbegrenzte Übungswelten für Roboter, Fahrzeuge und Agenten.',s:0,z:12,ast:'F',st:'teilweise',t:'Weltmodelle',
- k:'Ein Modell erzeugt aus Bild, Text und Handlung eine interaktive, physikalisch stimmige Welt über Minuten, in der Agenten lernen können.',
- stand:'Genie 3 (Google DeepMind, August 2025): begehbare 3D-Welten aus Text in Echtzeit (24 Bilder je Sekunde, 720p), stimmig über einige Minuten; seit Januar 2026 als Prototyp für zahlende Nutzer in den USA.',
+{id:'f0',neu:'Unbegrenzte Übungswelten für Roboter und Agenten.',s:0,z:12,ast:'F',st:'teilweise',t:'Weltmodelle',
+ k:'Ein Modell erzeugt eine interaktive, physikalisch stimmige Welt über Minuten, in der Agenten lernen.',
+ stand:'Genie 3 (Google DeepMind, August 2025): begehbare 3D-Welten aus Text in Echtzeit, stimmig über einige Minuten.',
  q:'Google DeepMind',tier:'3',link:'https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/',
- v:'Roboter und Agenten lernen in erzeugten Welten statt in teuren echten.',
- d:'mittel',dg:'Wenige Labore mit genug Videodaten und Rechenleistung.',
+ v:'Lernen in erzeugten statt echten Welten.',
+ d:'mittel',dg:'Wenige Labore mit genug Videodaten.',
  vorne:[['UK','Google DeepMind'],['US','Google DeepMind, NVIDIA (Cosmos)']],b:[]},
-{id:'f1',neu:'Roboter für Aufgaben, die sich bisher nicht programmieren ließen.',s:1,z:12,ast:'F',st:'teilweise',t:'Roboter-Grundmodelle',
- k:'Ein Modell steuert verschiedene Roboter und löst neue Aufgaben in fremder Umgebung nach Sprachanweisung.',
- stand:'π0.5 (Physical Intelligence, April 2025): Aufräumen in drei fremden Wohnungen, die nicht im Training waren. π0.7 (April 2026): ein Modell für Wäschefalten, Espresso und Kartons, folgt Anweisungen in fremden Küchen, braucht bei schweren Aufgaben noch schrittweise Anleitung.',
+{id:'f1',neu:'Roboter für Aufgaben, die sich nicht programmieren ließen.',s:1,z:12,ast:'F',st:'teilweise',t:'Roboter-Grundmodelle',
+ k:'Ein Modell steuert verschiedene Roboter und löst neue Aufgaben in fremder Umgebung nach Anweisung.',
+ stand:'π0.5 (2025): Aufräumen in fremden Wohnungen. π0.7 (2026): Wäsche, Espresso und Kartons in fremden Küchen, bei schweren Aufgaben noch mit Anleitung.',
  q:'Physical Intelligence',tier:'3',link:'https://www.pi.website/blog/pi05',
- v:'Roboter lernen neue Aufgaben wie per Software-Update statt durch Einzelprogrammierung.',
- d:'mittel',dg:'Einige Modelle haben offene Gewichte; die Daten aus echten Einsätzen nicht.',
+ v:'Neue Aufgaben per Software-Update.',
+ d:'mittel',dg:'Modelle teils offen, Einsatzdaten nicht.',
  vorne:[['US','Physical Intelligence, Google DeepMind, NVIDIA']],b:['f0']},
 {id:'f3',neu:'Fabriken und Pflege in Ländern ohne genug Arbeitskräfte.',s:3,z:12,ast:'F',st:'offen',t:'Humanoide im Dauerbetrieb',
- k:'Humanoide Roboter arbeiten bezahlt im Mehrschichtbetrieb in Fabriken oder Lagern, nicht als Pilot, in Tausender-Stückzahl.',
- stand:'Kein belegter Einsatz in dieser Form. Weltweit rund 19 100 ausgelieferte Humanoide im ersten Halbjahr 2026, 97 % von chinesischen Herstellern (AgiBot, Unitree, UBTech), Einsatztiefe unbelegt. USA: Agility Digit bei GXO bezahlt seit 2024; Figure bei BMW Spartanburg (Pilot mit 2 Robotern über 11 Monate, seit Juni 2026 Figure 03 in der Logistik).',
+ k:'Humanoide arbeiten bezahlt im Mehrschichtbetrieb, in Tausender-Stückzahl, nicht als Pilot.',
+ stand:'Nicht belegt. Rund 19 100 Humanoide im ersten Halbjahr 2026 ausgeliefert, 97 % aus China; Einsatztiefe unklar. USA: Agility bei GXO, Figure bei BMW.',
  q:'Robotics 24/7; BMW; UBTech (laut Suchergebnis)',tier:'3',link:'https://www.robotics247.com/article/humanoid-orders-vs-actual-deployments-how-much-commercial-progress-is-really-happening',
- v:'Arbeitskraft wächst mit Fabriken statt mit Bevölkerung; entscheidend für alternde Länder.',
- d:'langsam',dg:'Hängt an der Lieferkette für Motoren, Getriebe und Akkus.',
+ v:'Arbeitskraft wächst mit Fabriken statt mit Bevölkerung.',
+ d:'langsam',dg:'Hängt an Motoren, Getrieben und Akkus.',
  vorne:[['CN','AgiBot, Unitree, UBTech (Stückzahl)'],['US','Agility, Figure (Einsatz)']],b:['f1']},
-{id:'f5',neu:'Neue Fabriken in Monaten; Produktion kehrt in teure Länder zurück.',s:4,z:12,ast:'F',st:'teilweise',t:'Fabrik-Simulator',
- k:'Neue Fabriken und Produkte werden vollständig im digitalen Zwilling geplant und laufen ohne physischen Prototyp an.',
- stand:'Digitale Zwillinge von Fabriken (NVIDIA Omniverse, Siemens) sind bei Auto- und Elektronikherstellern im Einsatz; dass sie Prototypen ganz ersetzen, ist nicht belegt (Herstellerangaben).',
+{id:'f5',neu:'Neue Fabriken in Monaten.',s:4,z:12,ast:'F',st:'teilweise',t:'Fabrik-Simulator',
+ k:'Fabriken und Produkte werden ganz im digitalen Zwilling geplant und laufen ohne Prototyp an.',
+ stand:'Digitale Zwillinge (NVIDIA, Siemens) sind im Einsatz; dass sie Prototypen ersetzen, ist nicht belegt.',
  q:'NVIDIA; Siemens',tier:'3',link:'https://www.nvidia.com/en-us/omniverse/',
- v:'Schneller vom Entwurf zur Serie; Fabriken werden kopierbar.',
- d:'mittel',dg:'Die Software wird verkauft, die Fabrikdaten nicht.',
+ v:'Fabriken werden kopierbar.',
+ d:'mittel',dg:'Software wird verkauft, Fabrikdaten nicht.',
  vorne:[['US','NVIDIA'],['DE','Siemens'],['TW','Foxconn']],b:['f3']},
-{id:'bau',neu:'Bauprojekte, die bisher zu teuer oder zu gefährlich waren: Brücken, Tunnel, Dämme, ganze Siedlungen, später Bauten auf dem Mond.',s:2,z:13,ast:'F',st:'teilweise',t:'Bauroboter',
- k:'Roboter und selbstfahrende Baumaschinen errichten Gebäude oder Infrastruktur im Regelbetrieb, mit wenigen Menschen auf der Baustelle und billiger als herkömmlich.',
- stand:'Japan: Am Naruse-Damm (Kajima, A4CSEL) steuern 3 Bediener bis zu 14 automatische Baumaschinen, auch aus rund 400 km Entfernung (Bauministerium MLIT). USA: ICON und Lennar haben 100 gedruckte Häuser in Georgetown, Texas, fertiggestellt (2022 bis 2025). China: unbemannte Asphaltkolonnen von Sany und XCMG auf Autobahnen (Hersteller- und Sekundärangaben). Dass es billiger ist als herkömmlich, ist nicht belegt.',
+{id:'bau',neu:'Brücken, Tunnel und Siedlungen, die bisher zu teuer waren; später Bauten auf dem Mond.',s:2,z:13,ast:'F',st:'teilweise',t:'Bauroboter',
+ k:'Roboter und autonome Maschinen bauen im Regelbetrieb mit wenigen Menschen und billiger als herkömmlich.',
+ stand:'Japan: 3 Bediener steuern bis zu 14 automatische Maschinen am Naruse-Damm (MLIT). USA: 100 gedruckte Häuser in Texas (ICON). Billiger als herkömmlich: nicht belegt.',
  q:'Japanisches Bauministerium MLIT; NBC News; Equipment World (laut Suchergebnis)',tier:'1a',link:'https://www.mlit.go.jp/hakusyo/mlit/r06/hakusho/r07/html/n1212c01.html',
- v:'Bauen trotz Fachkräftemangel; Projekte rechnen sich, die bisher an den Lohnkosten scheiterten.',
- d:'langsam',dg:'Baustellen, Genehmigungen und Maschinenparks wechseln langsam.',
+ v:'Bauen trotz Fachkräftemangel.',
+ d:'langsam',dg:'Baustellen und Genehmigungen ändern sich langsam.',
  vorne:[['JP','Kajima'],['US','ICON'],['CN','Sany, XCMG']],b:['f1']},
-{id:'drohne',neu:'Lieferung, Landwirtschaft, Inspektion und Rettung aus der Luft, ohne Piloten für jeden Flug.',s:2,z:14,ast:'F',st:'erreicht',t:'Autonome Drohnen',
- k:'Drohnen fliegen im Regelbetrieb ohne Piloten für jeden Flug, in Millionen Einsätzen, und schlagen in schnellen Manövern die besten Menschen.',
- stand:'Swift (Universität Zürich, Nature 2023): in der Simulation trainiert, gewann Rennen gegen drei Weltmeister und flog die schnellste Runde, nur mit Sensoren an Bord (15 von 25 Rennen laut Fachpresse). Zipline: über 2 Millionen Lieferungen bis Januar 2026, über 2,5 Millionen bis Juli 2026; Wing (Alphabet): über 1 Million (laut Suchergebnis).',
+{id:'drohne',neu:'Lieferung, Inspektion und Rettung aus der Luft ohne Piloten.',s:2,z:14,ast:'F',st:'erreicht',t:'Autonome Drohnen',
+ k:'Drohnen fliegen im Regelbetrieb ohne Piloten, in Millionen Einsätzen, und schlagen Menschen in schnellen Manövern.',
+ stand:'Swift (Nature 2023): schlug drei Weltmeister im Drohnenrennen. Zipline: über 2,5 Millionen Lieferungen bis Juli 2026 (Firmenangabe).',
  q:'Kaufmann et al., Nature 2023; Zipline',tier:'2',link:'https://doi.org/10.1038/s41586-023-06419-4',
- v:'Lieferung und Überwachung zu einem Bruchteil der Kosten; militärisch ein schneller, billiger Vorteil.',
- d:'schnell',dg:'Die Hardware ist billig und weit verbreitet; der Vorsprung liegt in Software und Zulassung.',
+ v:'Lieferung und Überwachung zu einem Bruchteil der Kosten; militärisch wichtig.',
+ d:'schnell',dg:'Hardware billig; Vorsprung in Software und Zulassung.',
  vorne:[['CH','Universität Zürich'],['US','Zipline, Wing'],['CN','DJI (Stückzahl)']],b:['f1']},
-{id:'av',neu:'Menschen und Rohstoffe fahren ohne Fahrer: Robotaxis, Minen-Lkw, Erzzüge; Transport in Masse rund um die Uhr.',s:1,z:15,ast:'F',st:'teilweise',t:'Autonomes Fahren und Transport',
- k:'Fahrzeuge ohne Fahrer befördern zahlende Fahrgäste in mehreren Großstädten und transportieren Rohstoffe und Güter in Masse im Regelbetrieb, in Minen und auf öffentlichen Straßen.',
- stand:'Waymo fährt ohne Fahrer in 15 US-Großräumen, rund 500 000 bezahlte Fahrten je Woche (März 2026); laut dem unabhängigen IIHS 81 % weniger Unfälle mit Verletzten als Menschen, je nach Stadt verschieden. Baidu Apollo Go: über 23 Millionen Fahrten in rund 30 Städten. In Minen: Komatsu hat 1000 autonome Muldenkipper in Betrieb (April 2026), in China fährt rund jeder zehnte Minen-Lkw ohne Fahrer, Rio Tinto fährt seit 2019 autonome Erzzüge. Auf der Straße fahren erst gut 20 Lkw von Aurora ohne Person im Führerhaus (Firmenangaben, laut Suchergebnis).',
+{id:'av',neu:'Menschen und Rohstoffe fahren ohne Fahrer, rund um die Uhr.',s:1,z:15,ast:'F',st:'teilweise',t:'Autonomes Fahren und Transport',
+ k:'Fahrzeuge ohne Fahrer befördern zahlende Fahrgäste in Großstädten und transportieren Rohstoffe in Masse im Regelbetrieb.',
+ stand:'Waymo: 15 US-Großräume, rund 500 000 Fahrten je Woche; laut IIHS 81 % weniger Unfälle mit Verletzten. Minen: Komatsu hat 1000 autonome Muldenkipper, in China fährt jeder zehnte Minen-Lkw ohne Fahrer. Straße: erst gut 20 fahrerlose Lkw von Aurora. Meist Firmenangaben, laut Suchergebnis.',
  q:'Kusano et al., Traffic Injury Prevention 2025; IIHS; Komatsu; Baidu',tier:'2',link:'https://doi.org/10.1080/15389588.2025.2499887',
- v:'Billigere Logistik und Rohstoffe ohne Personalengpass; McKinsey schätzt Robotaxis 2035 auf 190 bis 430 und autonome schwere Lkw auf 400 bis 600 Milliarden Dollar.',
- d:'mittel',dg:'Fahrdaten, Zulassungen und Flotten wachsen langsam; Minen sind schnell umgestellt.',
+ v:'Billigere Logistik und Rohstoffe; McKinsey schätzt den Markt 2035 auf Hunderte Milliarden Dollar.',
+ d:'mittel',dg:'Zulassung und Flotten wachsen langsam; Minen schnell.',
  vorne:[['US','Waymo, Caterpillar, Aurora'],['CN','Baidu, Pony.ai, EACON'],['JP','Komatsu']],b:['f0']},
 
 // Nahrung
-{id:'n3',neu:'Felder und Gewächshäuser ohne Erntehelfer; Anbau in Wüste, Stadt und Raumstation.',s:3,z:16,ast:'N',st:'teilweise',t:'Automatische Farm',
- k:'Anbau, Pflege und Ernte laufen ohne Menschen auf dem Feld oder in geschlossenen Farmen, im Regelbetrieb und wirtschaftlich.',
- stand:'Feld: John Deere verkauft seit 2023 autonome Traktoren in kleiner Zahl, nur für die Bodenbearbeitung; Carbon Robotics meldet 150 bis 175 Laser-Unkrautroboter in 14 Ländern. Geschlossene Farmen scheitern bisher am Geld: AeroFarms (2023) und Plenty (2025) gingen in die Insolvenz, Bowery schloss 2024 nach über 700 Millionen Dollar Kapital; die größte vertikale Farm, Bustanica in Dubai, nennt nur Zielmengen. Im All wachsen auf der ISS seit 2014 Salat und Chilis, in Chinas Modul Wentian reifte 2022 erstmals Reis vom Samen bis zum Samen.',
+{id:'n3',neu:'Felder und Gewächshäuser ohne Erntehelfer, auch in Wüste und All.',s:3,z:16,ast:'N',st:'teilweise',t:'Automatische Farm',
+ k:'Anbau, Pflege und Ernte laufen ohne Menschen, im Regelbetrieb und wirtschaftlich.',
+ stand:'Feld: autonome Traktoren und Laser-Unkrautroboter in kleiner Zahl. Vertikale Farmen scheitern am Geld (AeroFarms, Bowery, Plenty). Im All: Salat auf der ISS, Reis in Chinas Raumstation.',
  q:'TechCrunch; NASA; Firmenangaben (laut Suchergebnis)',tier:'3',link:'https://techcrunch.com/2025/03/24/vertical-farming-company-plenty-files-for-bankruptcy-after-raising-nearly-1b',
- v:'Nahrung dort, wo heute nichts wächst oder niemand arbeiten will.',
- d:'mittel',dg:'Maschinen werden verkauft; Strompreis und Erfahrung entscheiden, ob es sich rechnet.',
+ v:'Nahrung dort, wo nichts wächst oder niemand arbeiten will.',
+ d:'mittel',dg:'Der Strompreis entscheidet, ob es sich rechnet.',
  vorne:[['US','John Deere, Carbon Robotics, NASA'],['CN','CNSA (Reis im All)']],b:['av']},
-{id:'n2',neu:'Eiweiß aus Strom, Luft und Mikroben, ohne Acker und Stall; Nahrung in Wüste und All.',s:3,z:17,ast:'N',st:'teilweise',t:'Eiweiß aus Fermentation',
- k:'Eiweiß aus Mikroben oder Präzisionsfermentation wird in großer Menge hergestellt, ist zugelassen und kostet nicht mehr als Eiweiß aus Tierhaltung.',
- stand:'Solar Foods macht Eiweiß aus Kohlendioxid, Wasserstoff und Strom: Fabrik in Vantaa seit April 2024, ausgelegt auf rund 160 t im Jahr; zugelassen in Singapur (2022), in den USA selbst als sicher erklärt (2024), in der EU positives Gutachten der EFSA 2026; internationaler Gewinner im NASA-Wettbewerb für Nahrung im All (2024). Molkeneiweiß ohne Kuh: Eine Anlage in Indiana mit 600 000 Litern soll 2026 liefern. Unabhängige Kostenvergleiche mit Tierhaltung fehlen.',
+{id:'n2',neu:'Eiweiß aus Strom, Luft und Mikroben, ohne Acker und Stall.',s:3,z:17,ast:'N',st:'teilweise',t:'Eiweiß aus Fermentation',
+ k:'Eiweiß aus Fermentation wird in Menge hergestellt, ist zugelassen und nicht teurer als tierisches.',
+ stand:'Solar Foods: Eiweiß aus CO₂ und Strom, Fabrik seit 2024 (rund 160 t im Jahr), zugelassen in Singapur, EU-Gutachten positiv (2026). Kostenvergleiche fehlen.',
  q:'NutraIngredients; NASA (laut Suchergebnis)',tier:'3',link:'https://www.nutraingredients.com/Article/2026/11/20/protein-made-from-thin-air-receives-positive-efsa-safety-opinion/',
- v:'Eiweiß unabhängig von Boden, Wasser und Wetter; Vorteil für Länder mit billigem Strom und wenig Ackerland.',
- d:'mittel',dg:'Fermenter lassen sich bauen; billiger Strom entscheidet (eigene Einschätzung).',
+ v:'Vorteil für Länder mit billigem Strom und wenig Ackerland.',
+ d:'mittel',dg:'Billiger Strom entscheidet (eigene Einschätzung).',
  vorne:[['EU','Solar Foods (Finnland)'],['US','Liberation Labs']],b:[]},
 
 // Weltraum
 {id:'w0',neu:'Satelliten, Stationen und Fabriken im All werden bezahlbar.',s:0,z:18,ast:'W',st:'teilweise',t:'Billiger Zugang zum All',
- k:'Eine vollständig wiederverwendbare Rakete bringt regelmäßig schwere Nutzlast in die Umlaufbahn; Unter- und Oberstufe fliegen erneut.',
- stand:'Starship: erster Fang des Boosters am Turm im Oktober 2024, erster wiederverwendeter Booster im Mai 2025. Erster Orbitalflug im September 2026; am 14. November 2026 erstmals die Oberstufe aus dem Orbit gefangen, der Booster ging dabei verloren. Eine gefangene Oberstufe ist noch nicht erneut geflogen.',
+ k:'Eine voll wiederverwendbare Rakete bringt regelmäßig schwere Nutzlast in den Orbit.',
+ stand:'Starship: Booster gefangen (2024) und wiederverwendet (2025); erster Orbitalflug im September 2026, im November 2026 erstmals die Oberstufe aus dem Orbit gefangen.',
  q:'Space.com; SpacePolicyOnline (laut Suchergebnis)',tier:'3',link:'https://spacepolicyonline.com/news/starship-achieves-orbit-for-the-first-time/',
- v:'Wer billig ins All kommt, baut dort zuerst Netze, Stationen und Bergbau.',
- d:'mittel',dg:'Andere Länder bauen eigene wiederverwendbare Raketen; der Abstand misst sich in Jahren.',
+ v:'Wer billig ins All kommt, baut dort zuerst.',
+ d:'mittel',dg:'Andere folgen mit Jahren Abstand.',
  vorne:[['US','SpaceX']],b:[]},
-{id:'w1',neu:'Raumsonden handeln selbst, wo Funk Minuten braucht.',s:1,z:18,ast:'W',st:'teilweise',t:'Autonome Raumsonden und Rover',
- k:'Rover und Sonden planen und fahren ihre Wege selbst und entscheiden vor Ort, was sie untersuchen; Menschen geben nur noch Ziele vor.',
- stand:'Perseverance fährt den Großteil seiner Strecke mit eigener Navigation (AutoNav, rund 90 % laut Sekundärquellen) und hält seit Oktober 2026 den Streckenrekord auf einem anderen Planeten (45,22 km). Im Dezember 2025 fuhr er erstmals Routen, die eine KI (Claude von Anthropic) aus Orbitbildern geplant hatte, rund 456 m, vorher im digitalen Zwilling geprüft.',
+{id:'w1',neu:'Sonden handeln selbst, wo Funk Minuten braucht.',s:1,z:18,ast:'W',st:'teilweise',t:'Autonome Raumsonden und Rover',
+ k:'Rover planen und fahren ihre Wege selbst und entscheiden vor Ort, was sie untersuchen.',
+ stand:'Perseverance fährt meist mit eigener Navigation und hält den Streckenrekord auf einem anderen Planeten (45,22 km, Oktober 2026). Dezember 2025: erste von KI geplante Fahrten.',
  q:'NASA JPL',tier:'1a',link:'https://www.jpl.nasa.gov/news/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars/',
- v:'Mehr Wissenschaft je Mission; Voraussetzung für Arbeit weit weg von der Erde.',
- d:'mittel',dg:'Die Verfahren werden veröffentlicht; die Missionen selbst kosten Milliarden.',
+ v:'Mehr Wissenschaft je Mission.',
+ d:'mittel',dg:'Verfahren offen, Missionen teuer.',
  vorne:[['US','NASA JPL'],['CN','CNSA']],b:['w0']},
-{id:'w3',neu:'Metalle und Rohstoffe aus Asteroiden und vom Mond.',s:3,z:18,ast:'W',st:'offen',t:'Robotischer Abbau im All',
- k:'Roboter bauen auf Mond oder Asteroid Material in Tonnen ab und verarbeiten es, ohne dass Menschen jeden Schritt fernsteuern.',
- stand:'Gewonnen wurde vor Ort bisher nur Sauerstoff: MOXIE machte auf dem Mars 122 g (NASA, 2021 bis 2023). Abgebaut wurden nur Proben in Gramm: OSIRIS-REx brachte 121,6 g vom Asteroiden Bennu (NASA), Chang’e-6 1935,3 g von der Mondrückseite (CNSA, vorläufig). Kein Abbau: AstroForge verlor Odin im März 2025, der Lander von ispace stürzte im Juni 2025 ab, der Bohrer PRIME-1 lief, aber der Lander kippte um. Interlune und Vermeer testen einen Helium-3-Bagger nur auf der Erde; eine Vorführung auf dem Mond ist für 2027 bis 2029 geplant.',
+{id:'w3',neu:'Metalle und Rohstoffe von Asteroiden und Mond.',s:3,z:18,ast:'W',st:'offen',t:'Robotischer Abbau im All',
+ k:'Roboter bauen auf Mond oder Asteroid Material in Tonnen ab und verarbeiten es weitgehend selbst.',
+ stand:'Bisher nur Gramm: 122 g Sauerstoff auf dem Mars (MOXIE), 121,6 g vom Asteroiden Bennu, 1935 g von der Mondrückseite. Erste Abbau-Missionen scheiterten 2025 (AstroForge, ispace).',
  q:'NASA; CNSA; AstroForge (laut Suchergebnis)',tier:'1a',link:'https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/',
- v:'Zugang zu Metallen, Wasser und Helium-3 außerhalb der Erde.',
- d:'langsam',dg:'Wer zuerst abbaut, schafft Fakten bei den Abbaurechten (eigene Einschätzung).',
+ v:'Metalle, Wasser und Helium-3 außerhalb der Erde.',
+ d:'langsam',dg:'Wer zuerst abbaut, schafft Fakten (eigene Einschätzung).',
  vorne:[['US','NASA, Interlune, AstroForge'],['CN','CNSA'],['JP','JAXA, ispace']],b:['w1','av']},
 
 // Endziele
-{id:'sd',neu:'Forschung, Entwicklung und Verwaltung wachsen mit Rechenleistung statt mit Menschen; Fragen werden gestellt, an die niemand gedacht hat.',s:5,z:0,ast:'A',st:'offen',end:true,t:'Selbstständig denkende KI',
- k:'Ein System verfolgt über Monate eigene Forschungs- und Arbeitsziele: Es stellt eigene Fragen, plant, prüft und korrigiert sich ohne menschliche Anleitung, in beliebigen Fachgebieten auf dem Niveau der besten Fachleute.',
- stand:'Nicht erreicht. Agenten halten Aufgaben von rund 40 Stunden durch, mit sehr breitem Intervall (METR, November 2026); erste von KI geschriebene Forschung ist begutachtet erschienen, die Fragen stellen aber meist noch Menschen.',
+{id:'sd',neu:'Forschung und Entwicklung wachsen mit Rechenleistung statt mit Menschen.',s:5,z:0,ast:'A',st:'offen',end:true,t:'Selbstständig denkende KI',
+ k:'Ein System verfolgt über Monate eigene Ziele, stellt eigene Fragen und korrigiert sich selbst, auf dem Niveau der besten Fachleute.',
+ stand:'Nicht erreicht. Agenten halten rund 40 Stunden durch (METR, November 2026); die Fragen stellen meist noch Menschen.',
  q:'METR (laut Suchergebnis)',tier:'3',link:'https://metr.org/blog/2026-11-20-q4-2026-capability-update/',
- v:'Wer sie zuerst hat, kann jede Forschung beschleunigen, auch die an KI selbst; der Vorsprung kann sich dadurch selbst verstärken.',
- d:'mittel',dg:'Modelle verbreiten sich schnell über offene Gewichte und Nachbau; Rechenleistung und Chips nicht.',
+ v:'Wer sie zuerst hat, beschleunigt jede Forschung, auch an KI selbst.',
+ d:'mittel',dg:'Modelle verbreiten sich schnell, Rechenleistung nicht.',
  vorne:[],b:['a7']},
 {id:'h4',neu:'Stromnetze, Banken und Behörden, die sich selbst verteidigen.',s:5,z:1.5,ast:'H',st:'offen',end:true,t:'KI-Hacker',
- k:'Angriff und Verteidigung ganzer Netze laufen ohne Menschen in Maschinengeschwindigkeit; die eigenen Netze halten Angriffen stand, die ohne KI nicht abzuwehren sind.',
- stand:'Nicht erreicht. Die Übungen des UK AISI hatten keine aktiven Verteidiger; an einer Übung mit Industrieanlagen scheiterte das Modell.',
+ k:'Angriff und Abwehr ganzer Netze laufen ohne Menschen; die eigenen Netze halten KI-Angriffen stand.',
+ stand:'Nicht erreicht. Die Übungen des UK AISI hatten keine aktiven Verteidiger.',
  q:'UK AI Security Institute (laut Suchergebnis)',tier:'1a',link:'https://aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities',
- v:'Schutz von Stromnetzen, Banken und Behörden; wer zurückliegt, ist für alle anderen offen.',
- d:'mittel',dg:'Die Angriffsfähigkeit verbreitet sich mit jedem neuen Modell; die Verteidigung muss mithalten.',
+ v:'Wer zurückliegt, ist für alle anderen offen.',
+ d:'mittel',dg:'Die Angriffsfähigkeit verbreitet sich mit jedem Modell.',
  vorne:[],b:['h3','hq']},
-{id:'z',neu:'Jedes Produkt, jedes Medikament und jedes Material zuerst am Rechner; Forschung wird eine Frage der Rechenleistung.',s:5,z:3.5,ast:'Z',st:'offen',end:true,t:'Realitätssimulator',
- k:'Ein System verbindet Physik, Chemie, Biologie, Erde, Gehirn und Technik über alle Skalen; neue Medikamente, Materialien und Maschinen gehen vom Simulator direkt in die Bestätigung.',
+{id:'z',neu:'Jedes Produkt, Medikament und Material zuerst am Rechner.',s:5,z:3.5,ast:'Z',st:'offen',end:true,t:'Realitätssimulator',
+ k:'Ein System verbindet Physik, Chemie, Biologie, Erde, Gehirn und Technik; Neues geht vom Simulator direkt in die Bestätigung.',
  stand:'Nicht erreicht.',
  q:'',tier:'',link:'',
- v:'Forschen, entwickeln und testen fast ohne Experimente; wer ihn hat, ist bei allem anderen schneller.',
- d:'langsam',dg:'Braucht alle Datenschleifen zugleich: Labore, Kliniken, Fabriken, Sensoren.',
+ v:'Wer ihn hat, ist bei allem anderen schneller.',
+ d:'langsam',dg:'Braucht alle Datenschleifen zugleich.',
  vorne:[],b:['b5','c6','e4','d3','f5','a7']},
-{id:'en',neu:'Strom ohne Engpass: Rechenzentren, Entsalzung, Wasserstoff und Fabriken überall, auch fern vom Netz.',s:5,z:6.5,ast:'E',st:'offen',end:true,t:'Energie im Überfluss',
- k:'Strom wird so billig und reichlich, dass er für Rechenzentren, Entsalzung, Wasserstoff und Industrie kein Engpass mehr ist.',
- stand:'Nicht erreicht. Rechenzentren brauchten 2025 rund 485 TWh, für 2030 erwartet die IEA rund 950 TWh, etwa doppelt so viel; Netzanschlüsse und Transformatoren sind knapp (Lieferzeiten über 160 Wochen laut Wood Mackenzie).',
+{id:'en',neu:'Strom ohne Engpass, auch fern vom Netz.',s:5,z:6.5,ast:'E',st:'offen',end:true,t:'Energie im Überfluss',
+ k:'Strom ist so billig und reichlich, dass er für Rechenzentren, Wasserstoff und Industrie kein Engpass mehr ist.',
+ stand:'Nicht erreicht. Rechenzentren: rund 485 TWh 2025, laut IEA rund 950 TWh 2030; Transformatoren über 160 Wochen Lieferzeit.',
  q:'IEA, Energy and AI (laut Suchergebnis)',tier:'1a',link:'https://www.iea.org/reports/energy-and-ai',
- v:'Jedes andere Ziel braucht Strom; wer ihn billig und reichlich hat, rechnet, baut und forscht mehr.',
- d:'langsam',dg:'Kraftwerke und Netze brauchen Jahrzehnte; ein Vorsprung hält lange.',
+ v:'Jedes andere Ziel braucht Strom.',
+ d:'langsam',dg:'Kraftwerke und Netze brauchen Jahrzehnte.',
  vorne:[],b:['ef3','en1','en2']},
-{id:'c8',neu:'Die Krankheiten des Alters zusammen behandeln statt einzeln; im äußersten Fall den Tod durch Altern hinausschieben.',s:5,z:8.5,ast:'C',st:'offen',end:true,t:'Langlebigkeitsmedizin',
- k:'Eine Therapie verlängert in einer randomisierten Studie die gesunde Lebensspanne von Menschen messbar, oder Altern wird als behandelbare Indikation zugelassen.',
- stand:'Beim Menschen nicht erreicht: keine Behörde erkennt Altern als Indikation an, die Metformin-Studie TAME hat keine Ergebnisse. Mäuse: Teil-Reprogrammierung stellt die Sehkraft alter Tiere wieder her (Lu et al., Nature 2020). Hunde: die FDA akzeptierte für LOY-002 (Loyal) die Erwartung der Wirksamkeit (Februar 2025) und die Sicherheit (Januar 2026), die Zulassung ist offen.',
+{id:'c8',neu:'Alterskrankheiten zusammen behandeln; im äußersten Fall den Tod durch Altern hinausschieben.',s:5,z:8.5,ast:'C',st:'offen',end:true,t:'Langlebigkeitsmedizin',
+ k:'Eine Therapie verlängert in einer randomisierten Studie messbar die gesunde Lebensspanne, oder Altern wird als Indikation zugelassen.',
+ stand:'Beim Menschen nicht erreicht. Mäuse: Teil-Reprogrammierung stellt Sehkraft wieder her (Nature 2020). Hunde: Die FDA akzeptierte für LOY-002 Wirksamkeitserwartung und Sicherheit, Zulassung offen.',
  q:'Lu et al., Nature 2020; Loyal',tier:'2 / 3',link:'https://doi.org/10.1038/s41586-020-2975-4',
- v:'Gesunde Lebensjahre für die eigene Bevölkerung; der größte denkbare Vorteil für Gesellschaft und Staatshaushalt.',
- d:'langsam',dg:'Zulassung, Herstellung und Preis; und Langzeitstudien dauern Jahre.',
+ v:'Gesunde Lebensjahre; der größte denkbare Vorteil für Gesellschaft und Haushalt.',
+ d:'langsam',dg:'Langzeitstudien dauern Jahre.',
  vorne:[],b:['c6','c7']},
-{id:'bw',neu:'Klarheit, ob KI-Systeme etwas erleben, mit Folgen für Rechte, Schutz und Verantwortung; nebenbei ein besseres Verständnis des menschlichen Bewusstseins.',s:5,z:10.5,ast:'D',st:'offen',end:true,t:'Maschinenbewusstsein',
- k:'Fachleute verschiedener Theorie-Schulen schreiben einem KI-System anhand geprüfter Indikatoren mit hoher Wahrscheinlichkeit Bewusstsein zu. Ob das überhaupt prüfbar ist, ist umstritten.',
- stand:'Nicht erreicht und bisher nicht messbar. Die Indikator-Methode (Butlin, Long, Bengio, Chalmers und andere, Trends in Cognitive Sciences 2025) leitet Prüfpunkte aus Theorien des Bewusstseins ab und liefert Wahrscheinlichkeiten, keinen Beweis. Welche Theorie stimmt, ist offen.',
+{id:'bw',neu:'Klarheit, ob KI etwas erlebt, mit Folgen für Rechte und Verantwortung.',s:5,z:10.5,ast:'D',st:'offen',end:true,t:'Maschinenbewusstsein',
+ k:'Fachleute verschiedener Schulen schreiben einem KI-System anhand geprüfter Indikatoren Bewusstsein zu; ob das prüfbar ist, ist umstritten.',
+ stand:'Nicht messbar. Die Indikator-Methode (Trends in Cognitive Sciences 2025) liefert Wahrscheinlichkeiten, keinen Beweis.',
  q:'Butlin et al., Trends in Cognitive Sciences 2025',tier:'2',link:'https://doi.org/10.1016/j.tics.2025.10.011',
- v:'Unklar. Ein Leistungsvorteil durch Bewusstsein ist nicht belegt, selbstständiges Denken braucht es nach heutigem Wissen nicht (eigene Einschätzung). Wer es messen kann, setzt aber die Regeln für Rechte und Schutz von KI.',
- d:'mittel',dg:'Eher eine Frage von Regeln und Ethik als von Vorsprung.',
+ v:'Unklar, kein Leistungsvorteil belegt; wer es messen kann, setzt die Regeln (eigene Einschätzung).',
+ d:'mittel',dg:'Eher eine Frage von Regeln als von Vorsprung.',
  vorne:[],b:['d3','dt']},
-{id:'f7',neu:'Bauprojekte, die bisher zu teuer oder zu gefährlich waren; Pflege, Landwirtschaft, Haushalt; Arbeit auf Mond und Asteroiden.',s:5,z:13.5,ast:'F',st:'offen',end:true,t:'Allgemeine Roboter-Intelligenz',
- k:'Ein Roboter erledigt in einer fremden Wohnung oder Fabrik beliebige Alltagsaufgaben nach Anweisung, ohne Training für diesen Ort, etwa Kaffee kochen in einer fremden Küche.',
+{id:'f7',neu:'Bau, Pflege, Landwirtschaft, Haushalt; Arbeit auf Mond und Asteroiden.',s:5,z:13.5,ast:'F',st:'offen',end:true,t:'Allgemeine Roboter-Intelligenz',
+ k:'Ein Roboter erledigt in einer fremden Wohnung oder Fabrik beliebige Aufgaben nach Anweisung, etwa Kaffee kochen in fremder Küche.',
  stand:'Nicht erreicht.',
  q:'',tier:'',link:'',
- v:'Physische Arbeit wird so billig wie Software: Produktion, Pflege, Bau, Landwirtschaft.',
+ v:'Physische Arbeit wird so billig wie Software.',
  d:'langsam',dg:'Fertigung und Lieferkette, nicht nur Modelle.',
  vorne:[],b:['f5','bau','drohne','av','b5']},
-{id:'n4',neu:'Nahrung unabhängig von Boden, Wetter und Klima: in Wüste, Stadt, auf Schiffen und im All.',s:5,z:16.5,ast:'N',st:'offen',end:true,t:'Nahrung von überall',
- k:'Ein Land oder eine Station deckt einen großen Teil seines Bedarfs an Kalorien und Eiweiß aus automatisierter Produktion ohne fruchtbaren Boden, zu Kosten nahe der Landwirtschaft.',
- stand:'Nicht erreicht. Rund 645 Millionen Menschen waren 2025 unterernährt (FAO); die Landwirtschaft nutzt rund 70 % des entnommenen Süßwassers. Der längste geschlossene Test einer Lebenserhaltung mit eigenem Anbau lief 370 Tage (Lunar Palace 1, Peking, 2017 bis 2018).',
+{id:'n4',neu:'Nahrung unabhängig von Boden und Wetter, in Wüste, Stadt und All.',s:5,z:16.5,ast:'N',st:'offen',end:true,t:'Nahrung von überall',
+ k:'Ein Land oder eine Station deckt einen großen Teil seiner Nahrung aus automatisierter Produktion ohne fruchtbaren Boden, zu ähnlichen Kosten.',
+ stand:'Nicht erreicht. 645 Millionen Menschen unterernährt (FAO, 2025); die Landwirtschaft nutzt rund 70 % des Süßwassers.',
  q:'FAO, SOFI 2026 (laut Suchergebnis)',tier:'1a',link:'https://www.fao.org/newsroom/detail/un-report--global-hunger-levels-ease-for-third-consecutive-year-as-regional-disparities-persist/en',
- v:'Ernährung wird eine Frage von Energie und Technik statt von Boden und Wetter; Unabhängigkeit von Importen.',
- d:'langsam',dg:'Hängt an billiger Energie; Anlagen und Erfahrung wachsen langsam.',
+ v:'Ernährung wird eine Frage von Energie statt von Boden; weniger Importe.',
+ d:'langsam',dg:'Hängt an billiger Energie.',
  vorne:[],b:['n3','n2']},
 {id:'w4',neu:'Rohstoffe, die auf der Erde knapp sind; Treibstoff und Industrie im All.',s:5,z:18,ast:'W',st:'offen',end:true,t:'Rohstoffe aus dem All',
- k:'Rohstoffe aus dem All werden in industrieller Menge genutzt, im All oder auf der Erde, und sind dort billiger als von der Erde hochgebrachte.',
+ k:'Rohstoffe aus dem All werden in industrieller Menge genutzt und sind billiger als von der Erde gebrachte.',
  stand:'Nicht erreicht.',
  q:'',tier:'',link:'',
- v:'Rohstoffe jenseits der Erde: Treibstoff, Baustoff und Metalle für Industrie im All.',
- d:'langsam',dg:'Abbaurechte sind umstritten: Artemis Accords (USA und Partner) gegen das Mondprogramm ILRS (China und Russland).',
+ v:'Treibstoff, Baustoff und Metalle für Industrie im All.',
+ d:'langsam',dg:'Abbaurechte umstritten: Artemis Accords gegen ILRS (China, Russland).',
  vorne:[],b:['w3','b5']}
 ];
 
@@ -857,7 +867,7 @@ kz.innerHTML =
   '<button class="kz-k" type="button" data-zeige="end"><b>' + KN.filter(n => n.end).length + '</b><small>Endziele</small></button>';
 
 // Baum zeichnen
-const LW = 104, CW = 206, NW = 172, NH = 58, RH = 72, TOP = 46, ZEILEN = 19;
+const LW = 104, CW = 206, NW = 172, NH = 40, RH = 48, TOP = 40, ZEILEN = 19;
 const W = LW + 6 * CW, H = TOP + ZEILEN * RH + 8;
 const px = n => LW + n.s * CW + (CW - NW) / 2;
 const py = n => TOP + n.z * RH + (RH - NH) / 2;
@@ -878,11 +888,9 @@ KN.forEach(n => n.b.forEach(p => {
 }));
 html += '<svg width="' + W + '" height="' + H + '" aria-hidden="true">' + pfade + '</svg>';
 [...KN].sort((a, b) => a.s - b.s || a.z - b.z).forEach(n => {
-  const c = codes(n);
   html += '<button type="button" class="kn st-' + n.st + ' d-' + n.d + (n.end ? ' end' : '') + '" data-id="' + n.id + '" style="left:' + px(n) + 'px;top:' + py(n) + 'px;width:' + NW + 'px;height:' + NH + 'px" aria-label="' + esc(n.t + ', ' + ST[n.st] + (n.end ? ', Endziel' : '')) + '">' +
     (n.end ? '<span class="end-l">Endziel</span>' : '') +
-    '<span class="kn-t">' + esc(n.t) + '</span>' +
-    '<span class="kn-m">' + dot(n.st) + '<span>' + ST[n.st] + '</span>' + (c.length ? '<span>· ' + c.join(' ') + '</span>' : '') + '</span></button>';
+    '<span class="kn-t">' + esc(n.t) + '</span></button>';
 });
 baum.innerHTML = html;
 const knoten = [...baum.querySelectorAll('.kn')];
@@ -962,6 +970,32 @@ document.querySelectorAll('[data-modus]').forEach(b => { if (b.tagName !== 'BUTT
     baum.dataset.modus = b.dataset.modus; huelle.dataset.modus = b.dataset.modus;
   };
 });
+
+// Ansicht: ganzer Baum im Fenster oder Lesegroesse
+const mass = document.getElementById('mass');
+let ganz = true;
+function passe(){
+  let f = 1;
+  if (ganz) {
+    const oben = huelle.getBoundingClientRect().top + window.scrollY;
+    const kopf = document.querySelector('header.kopf').offsetHeight;
+    const frei = window.innerHeight - oben - 8;
+    const hoehe = frei >= (window.innerHeight - kopf) * 0.75 ? frei : window.innerHeight - kopf - 16;
+    f = Math.min(1, huelle.clientWidth / W, hoehe / H);
+  }
+  baum.style.transform = f < 1 ? 'scale(' + f.toFixed(4) + ')' : '';
+  mass.style.width = Math.floor(W * f) + 'px';
+  mass.style.height = Math.ceil(H * f) + 'px';
+}
+document.querySelectorAll('button[data-ansicht]').forEach(b => b.onclick = () => {
+  ganz = b.dataset.ansicht === 'ganz';
+  document.querySelectorAll('button[data-ansicht]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  passe();
+});
+window.addEventListener('resize', passe);
+document.addEventListener('DOMContentLoaded', passe);
+window.addEventListener('load', passe);
+passe();
 
 // Laender
 const zaehler = {};
