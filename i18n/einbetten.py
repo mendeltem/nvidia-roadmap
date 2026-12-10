@@ -2,7 +2,7 @@
 markers and i18n/ki-ziele.en.json (English dictionary) between <!--i18n--> markers. Checks the data first
 (daten/pruefen.py) and stops without writing if there is an error.
     python3 i18n/einbetten.py        after every change to the data or the dictionary
-The editor on Alita (werkzeuge/ki-ziele-editor) calls this too.
+A local editor calls this too.
 A German text without an entry in the dictionary stays German in the English view: add the German text as key,
 exactly as it appears in the data (whole string) or as a whole text node of the HTML."""
 import json, os, re, sys
