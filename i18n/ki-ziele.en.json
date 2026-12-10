@@ -325,12 +325,6 @@
 "Rohstoffe aus dem All werden in industrieller Menge genutzt und sind billiger als von der Erde gebrachte.": "Raw materials from space are used in industrial quantities and are cheaper than those brought from Earth.",
 "Treibstoff, Baustoff und Metalle für Industrie im All.": "Fuel, building material and metals for industry in space.",
 "Abbaurechte umstritten: Artemis Accords gegen ILRS (China, Russland).": "Mining rights disputed: Artemis Accords versus ILRS (China, Russia).",
-"Physik, Chemie und Quanten": "Physics, chemistry and quantum",
-"Erde und Energie": "Earth and energy",
-"Biologie und Medizin": "Biology and medicine",
-"Roboter, Fahren und Produktion": "Robots, driving and production",
-"Nahrung": "Food",
-"Weltraum": "Space",
 "Alle Äste": "All branches",
 "Grundlagen": "Foundations",
 "Erste Durchbrüche": "First breakthroughs",
@@ -473,5 +467,9 @@
 "Ein System lernt im laufenden Betrieb fortlaufend Neues, ohne Altes zu vergessen, mit einem Bruchteil der Energie eines Neutrainings.": "A system keeps learning new things in operation without forgetting old ones, with a fraction of the energy of retraining.",
 "Im Kleinen erreicht: Auf Intel Loihi 2 lernt ein Netz online neue Klassen, je Schritt 0,33 ms und 0,05 mJ, 341-mal weniger Energie als Replay auf einer Jetson Orin Nano (Preprint, zuletzt Oktober 2026). Bei großen Sprachmodellen bleibt das Vergessen beim Weiterlernen offen (Preprints 2026, laut Suchergebnis).": "Achieved at small scale: on Intel Loihi 2 a network learns new classes online, 0.33 ms and 0.05 mJ per step, 341 times less energy than replay on a Jetson Orin Nano (preprint, last revised October 2026). For large language models, forgetting while continuing to learn remains open (preprints 2026, according to search result).",
 "Wer günstig dazulernt, braucht seltener teure Neutrainings; Voraussetzung für selbstständiges Arbeiten über Monate (Annahme).": "Whoever learns cheaply needs expensive retraining less often; a prerequisite for working independently for months (assumption).",
-"Methoden offen; neuromorphe Chips sind bisher Forschungssysteme.": "Methods open; neuromorphic chips are research systems so far."
+"Methoden offen; neuromorphe Chips sind bisher Forschungssysteme.": "Methods open; neuromorphic chips are research systems so far.",
+"Mathematik": "Mathematics",
+"Physik": "Physics",
+"Chemie": "Chemistry",
+"Biologie": "Biology"
 }
