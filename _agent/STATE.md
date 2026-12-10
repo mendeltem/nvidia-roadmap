@@ -75,13 +75,15 @@ One German page: timeline, comparison table (8 generations x 22 features), one p
     "datum": "2026-11-16",
     "text": "Nvidia gibt bekannt, dass das Vera Rubin NVL72 in MLPerf Training v6.1 bis zu 2x mehr Leistung als GB300 NVL72 erreicht und alle sieben Benchmarks gewinnt. Das System ist verfuegbar.",
     "url": "https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-achieves-up-to-2x-blackwell-ultra-performance-in-mlperf-training-v6-1/",
-    "quelle": "Nvidia Technical Blog"
+    "quelle": "Nvidia Technical Blog",
+    "text_en": "NVIDIA reports that Vera Rubin NVL72 reaches up to 2x the performance of GB300 NVL72 in MLPerf Training v6.1 and wins all seven benchmarks. The system is available."
    },
    {
     "datum": "2026-12-08",
     "text": "Nvidia kuendigt an, Amazon Ergo auf Vera Rubin und Blackwell zu optimieren: bis zu 89.500 Tokens pro Sekunde pro GPU und 6,5 Millionen Tokens pro Sekunde im Vera Rubin NVL72. Amazon Ergo ist unter der Open-Weights-Lizenz auf Hugging Face verfuegbar.",
     "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
-    "quelle": "Nvidia Technical Blog"
+    "quelle": "Nvidia Technical Blog",
+    "text_en": "NVIDIA announces it is optimising Amazon Ergo for Vera Rubin and Blackwell: up to 89,500 tokens per second per GPU and 6.5 million tokens per second in Vera Rubin NVL72. Amazon Ergo is available on Hugging Face under an open-weights licence."
    }
   ]
  }

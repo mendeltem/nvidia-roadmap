@@ -37,6 +37,9 @@ DOC
   echo "</head>"
   echo "<body>"
   printf '%s\n' "$body_part"
+  # DE/EN-Umschalter: englisches Woerterbuch + Skript (i18n/, siehe i18n/fragmente.py)
+  printf '<script id="i18n-en" type="application/json">%s</script>\n' "$(python3 -c 'import json;print(json.dumps(json.load(open("i18n/en.json",encoding="utf-8")),ensure_ascii=False,separators=(",",":")).replace("</","<\\/"))')"
+  printf '<script>\n%s\n</script>\n' "$(cat i18n/lang.js)"
   echo "</body>"
   echo "</html>"
 } > "$OUT"
