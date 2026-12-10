@@ -1,7 +1,6 @@
 """Checks daten/ki-ziele.json before it goes into the page. Returns a list of error texts (empty = fine).
     python3 daten/pruefen.py          prints the errors, exit code 1 if there are any
-Rules: unique ids; every prerequisite exists; an arrow points to a later stage, or within one stage to the row
-directly above or below; no two goals in one cell (boxes in one stage need a full row between them); every goal lies in the rows of its branch; known status values."""
+Rules: unique ids; every prerequisite exists; an arrow points to a later stage or stays within one stage (drawn beside the column); no two goals in one cell (boxes in one stage need a full row between them); every goal lies in the rows of its branch; known status values."""
 import json, os, sys
 
 STATUS = {"erreicht", "teilweise", "offen"}
@@ -21,8 +20,8 @@ def fehler(d):
         name = f"'{n.get('t', n.get('id'))}'"
         if not n.get("id") or not n.get("t"):
             err.append(f"{name}: id und Titel fehlen"); continue
-        if not isinstance(n.get("s"), int) or not 0 <= n["s"] <= 5:
-            err.append(f"{name}: Stufe muss 0 bis 5 sein")
+        if not isinstance(n.get("s"), int) or not 0 <= n["s"] <= 6:
+            err.append(f"{name}: Stufe muss 0 bis 6 sein")
         if n.get("st") not in STATUS:
             err.append(f"{name}: Stand '{n.get('st')}' unbekannt")
         if n.get("d") not in DAUER:
@@ -43,7 +42,7 @@ def fehler(d):
             a = by.get(b)
             if a is None:
                 err.append(f"{name}: Voraussetzung '{b}' gibt es nicht"); continue
-            if a["s"] > n["s"] or (a["s"] == n["s"] and abs(a["z"] - n["z"]) > 1):
+            if a["s"] > n["s"]:   # same stage is allowed (short line or bracket beside the column)
                 err.append(f"{name} braucht '{a['t']}', das liegt nicht davor (Pfeil muss nach rechts zeigen)")
     # cycles
     seen, stack = set(), set()

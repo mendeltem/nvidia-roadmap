@@ -392,7 +392,6 @@
 "braucht": "needs",
 "führt zu": "leads to",
 "Maus über ein Ziel zeigt den Weg, ein Klick öffnet die Karte. Lesegröße: seitlich wischen oder scrollen.": "Hovering over a goal shows the path, a click opens the card. Reading size: swipe or scroll sideways.",
-"Greifbare Ziele der KI-Forschung, je mit einem Kriterium, ab wann es erreicht ist, dem belegten Stand und den Staaten und Firmen, die vorne liegen. Die Simulatoren wachsen zusammen: der Bio-Chemie-Simulator führt zur Medizin von der Gen-Therapie bis zur Langlebigkeit, der Physik-Simulator zur allgemeinen Roboter-Intelligenz und mit ihr zu Rohstoffen aus dem All, der Cyber-Ast zum KI-Hacker, und alle zusammen zum Realitätssimulator.": "Tangible goals of AI research, each with a criterion for when it is achieved, the documented status and the states and companies that are ahead. The simulators grow together: the bio-chemistry simulator leads to medicine, from gene therapy to longevity; the physics simulator to general robot intelligence and with it to raw materials from space; the cyber branch to the AI hacker; and all of them together to the reality simulator.",
 "Wozu": "What for",
 "Nachfrage, die noch niemand kennt": "Demand nobody knows yet",
 "Die meisten Ziele werden nicht erforscht, weil schon Kunden warten. Sie werden erforscht, weil sie Dinge möglich machen, an die vorher niemand gedacht hat. Diese Nachfrage steht in keiner Marktstudie, bevor die Fähigkeit da ist. Jede Karte im Baum sagt deshalb auch, was das Ziel möglich macht.": "Most goals are not researched because customers are already waiting. They are researched because they make things possible that nobody had thought of before. This demand appears in no market study before the capability exists. That is why every card in the tree also says what the goal makes possible.",
@@ -471,5 +470,8 @@
 "Mathematik": "Mathematics",
 "Physik": "Physics",
 "Chemie": "Chemistry",
-"Biologie": "Biology"
+"Biologie": "Biology",
+"Schlüsselziele": "Key goals",
+"Greifbare Ziele der KI-Forschung, je mit einem Kriterium, ab wann es erreicht ist, dem belegten Stand und den Staaten und Firmen, die vorne liegen. Die Simulatoren wachsen zusammen: der Bio-Chemie-Simulator führt zur Medizin von der Gen-Therapie bis zur Langlebigkeit, der Physik-Simulator zur allgemeinen Roboter-Intelligenz und mit ihr zu Rohstoffen aus dem All, der IT-Ast zum KI-Hacker, und alle zusammen zum Realitätssimulator.": "Tangible goals of AI research, each with a criterion for when it is achieved, the documented status and the states and companies that are ahead. The simulators grow together: the bio-chemistry simulator leads to medicine, from gene therapy to longevity; the physics simulator to general robot intelligence and with it to raw materials from space; the IT branch to the AI hacker; and all of them together to the reality simulator.",
+"Ansicht & Filter": "View & filter"
 }
