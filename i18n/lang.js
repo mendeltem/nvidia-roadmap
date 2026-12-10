@@ -37,6 +37,7 @@
     }
     document.title = l === "en" ? (EN[norm(titleDe)] || titleDe) : titleDe;
     document.documentElement.lang = l;
+    document.querySelectorAll('a[href^="ki-ziele.html"]').forEach(function(a){ a.setAttribute("href", l === "en" ? "ki-ziele.html?lang=en" : "ki-ziele.html"); });
     var b = document.getElementById("langsw");
     if(b){ b.textContent = l === "en" ? "DE" : "EN"; b.setAttribute("aria-label", l === "en" ? "Auf Deutsch lesen" : "Read in English"); }
   }
