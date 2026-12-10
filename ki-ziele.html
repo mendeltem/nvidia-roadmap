@@ -509,7 +509,9 @@ kz.innerHTML =
   '<button class="kz-k" type="button" data-zeige="end"><b>' + KN.filter(n => n.end).length + '</b><small>' + L('Endziele') + '</small></button>';
 
 // Baum zeichnen
-const LW = 104, CW = 206, NW = 172, NH = 40, RH = 48, TOP = 40, ZEILEN = 20;
+// Zeilenzahl aus den Daten (der Editor kann Zeilen anlegen): letzte Zeile eines Astes oder eines Ziels
+const ZEILEN = Math.ceil(Math.max(...AESTE.filter(a => a.z).map(a => a.z[1]), ...KN.map(n => n.z))) + 1;
+const LW = 104, CW = 206, NW = 172, NH = 40, RH = 48, TOP = 40;
 const W = LW + 6 * CW, H = TOP + ZEILEN * RH + 8;
 const px = n => LW + n.s * CW + (CW - NW) / 2;
 const py = n => TOP + n.z * RH + (RH - NH) / 2;
