@@ -74,7 +74,7 @@ header.kopf{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40
 .hero h1{font-size:clamp(1.5rem,1rem + 1.8vw,2.5rem)}
 .einleitung{padding-top:clamp(2rem,5vw,3.4rem)}
 #baum-teil{padding-top:.3rem}
-#baum-teil > .wrap{max-width:1460px}
+#baum-teil > .wrap{max-width:none;padding-inline:clamp(.5rem,1.5vw,1.5rem)}
 h1{font-size:clamp(2rem,1.3rem + 3.2vw,3.8rem);text-transform:uppercase;
   font-variation-settings:"wght" 700,"wdth" 78}
 .lede{max-width:66ch;color:var(--ink-2);font-size:clamp(1rem,.95rem + .3vw,1.15rem);
@@ -156,7 +156,7 @@ body:not(.nur-baum) .baumleiste .label{display:none}
 .landzeile .klein{font-size:.82rem;color:var(--muted)}
 
 /* Baum */
-.baum-rahmen{max-width:1460px;margin:0 auto;padding-inline:var(--pad)}
+.baum-rahmen{max-width:none;margin:0 auto;padding-inline:clamp(.5rem,1.5vw,1.5rem)}
 .baum-huelle{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface);
   box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
 .baum-mass{position:relative;overflow:hidden;margin:0 auto}
@@ -657,14 +657,10 @@ const mass = document.getElementById('mass');
 let ganz = true;
 function passe(){
   let f = 1;
-  if (ganz) {
-    const oben = huelle.getBoundingClientRect().top + window.scrollY;
-    const kopf = document.querySelector('header.kopf').offsetHeight;
-    const frei = window.innerHeight - oben - 8;
-    const hoehe = frei >= (window.innerHeight - kopf) * 0.75 ? frei : window.innerHeight - kopf - 16;
-    f = Math.min(1, huelle.clientWidth / W, hoehe / H);
+  if (ganz) {   // ganze Breite nutzen, nach unten scrollen (Nutzer 10.12.2026: "in die Breite, damit ich besser lesen kann")
+    f = Math.max(0.6, Math.min(1.6, (huelle.clientWidth - 2) / W));   // Handy: mindestens 0,6, dann seitlich wischen
   }
-  baum.style.transform = f < 1 ? 'scale(' + f.toFixed(4) + ')' : '';
+  baum.style.transform = f !== 1 ? 'scale(' + f.toFixed(4) + ')' : '';
   mass.style.width = Math.floor(W * f) + 'px';
   mass.style.height = Math.ceil(H * f) + 'px';
 }
