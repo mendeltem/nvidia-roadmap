@@ -384,7 +384,7 @@
    "id": "e1",
    "neu": "Unwetterwarnung für jedes Dorf, auch ohne Wetterdienst.",
    "s": 1,
-   "z": 9,
+   "z": 9.0,
    "ast": "P",
    "st": "erreicht",
    "t": "Wettervorhersage",
@@ -420,7 +420,7 @@
    "id": "e4",
    "neu": "Wasser, Ernten und Katastrophen für ganze Länder planbar.",
    "s": 4,
-   "z": 9,
+   "z": 9.0,
    "ast": "P",
    "st": "teilweise",
    "t": "Erde-Simulator",
@@ -450,7 +450,7 @@
    "id": "e3",
    "neu": "Der Weg zum Fusionsstrom wird kürzer.",
    "s": 1,
-   "z": 10,
+   "z": 10.5,
    "ast": "P",
    "st": "teilweise",
    "t": "Fusionsplasma steuern",
@@ -486,7 +486,7 @@
    "id": "ef3",
    "neu": "Grundlaststrom ohne Brennstoffimporte und CO₂.",
    "s": 3,
-   "z": 10,
+   "z": 11.5,
    "ast": "P",
    "st": "offen",
    "t": "Strom aus Fusion",
@@ -524,7 +524,7 @@
    "id": "en1",
    "neu": "Mehr Wind und Sonne im selben Netz, schnellere Anschlüsse.",
    "s": 2,
-   "z": 11,
+   "z": 10.0,
    "ast": "P",
    "st": "teilweise",
    "t": "KI steuert das Stromnetz",
@@ -845,7 +845,7 @@
    "id": "f0",
    "neu": "Unbegrenzte Übungswelten für Roboter und Agenten.",
    "s": 0,
-   "z": 12,
+   "z": 9.5,
    "ast": "P",
    "st": "teilweise",
    "t": "Weltmodelle",
@@ -873,7 +873,7 @@
    "id": "f1",
    "neu": "Roboter für Aufgaben, die sich nicht programmieren ließen.",
    "s": 1,
-   "z": 12,
+   "z": 12.0,
    "ast": "P",
    "st": "teilweise",
    "t": "Roboter-Grundmodelle",
@@ -899,7 +899,7 @@
    "id": "f3",
    "neu": "Fabriken und Pflege in Ländern ohne genug Arbeitskräfte.",
    "s": 3,
-   "z": 12,
+   "z": 13.0,
    "ast": "P",
    "st": "offen",
    "t": "Humanoide im Dauerbetrieb",
@@ -929,7 +929,7 @@
    "id": "f5",
    "neu": "Neue Fabriken in Monaten.",
    "s": 4,
-   "z": 12,
+   "z": 10.0,
    "ast": "P",
    "st": "teilweise",
    "t": "Fabrik-Simulator",
@@ -963,7 +963,7 @@
    "id": "bau",
    "neu": "Brücken, Tunnel und Siedlungen, die bisher zu teuer waren; später Bauten auf dem Mond.",
    "s": 2,
-   "z": 13,
+   "z": 14.5,
    "ast": "P",
    "st": "teilweise",
    "t": "Bauroboter",
@@ -997,7 +997,7 @@
    "id": "drohne",
    "neu": "Lieferung, Inspektion und Rettung aus der Luft ohne Piloten.",
    "s": 2,
-   "z": 14,
+   "z": 13.5,
    "ast": "P",
    "st": "erreicht",
    "t": "Autonome Drohnen",
@@ -1031,7 +1031,7 @@
    "id": "av",
    "neu": "Menschen und Rohstoffe fahren ohne Fahrer, rund um die Uhr.",
    "s": 1,
-   "z": 15,
+   "z": 16.0,
    "ast": "P",
    "st": "teilweise",
    "t": "Autonomes Fahren und Transport",
@@ -1123,7 +1123,7 @@
    "id": "w0",
    "neu": "Satelliten, Stationen und Fabriken im All werden bezahlbar.",
    "s": 0,
-   "z": 16,
+   "z": 15.5,
    "ast": "P",
    "st": "teilweise",
    "t": "Billiger Zugang zum All",
@@ -1147,7 +1147,7 @@
    "id": "w1",
    "neu": "Sonden handeln selbst, wo Funk Minuten braucht.",
    "s": 1,
-   "z": 16,
+   "z": 15.0,
    "ast": "P",
    "st": "teilweise",
    "t": "Autonome Raumsonden und Rover",
@@ -1176,8 +1176,8 @@
   {
    "id": "w3",
    "neu": "Metalle und Rohstoffe von Asteroiden und Mond.",
-   "s": 3,
-   "z": 16,
+   "s": 5,
+   "z": 15.0,
    "ast": "P",
    "st": "offen",
    "t": "Robotischer Abbau im All",
@@ -1205,7 +1205,12 @@
    ],
    "b": [
     "w1",
-    "av"
+    "av",
+    "f7",
+    "bau"
+   ],
+   "h": [
+    "ef3"
    ]
   },
   {
@@ -1229,6 +1234,9 @@
     "a7",
     "bw",
     "kl"
+   ],
+   "h": [
+    "en"
    ]
   },
   {
@@ -1259,7 +1267,7 @@
    "id": "z",
    "neu": "Jedes Produkt, Medikament und Material zuerst am Rechner.",
    "s": 5,
-   "z": 12.0,
+   "z": 13.5,
    "ast": "Z",
    "st": "offen",
    "t": "Realitätssimulator",
@@ -1278,17 +1286,22 @@
     "e4",
     "d3",
     "f5",
-    "a7"
+    "a7",
+    "bau",
+    "drohne",
+    "av"
+   ],
+   "h": [
+    "en"
    ]
   },
   {
    "id": "en",
    "neu": "Strom ohne Engpass, auch fern vom Netz.",
-   "s": 6,
-   "z": 10.5,
+   "s": 4,
+   "z": 11.0,
    "ast": "P",
    "st": "offen",
-   "end": true,
    "t": "Energie im Überfluss",
    "k": "Strom ist so billig und reichlich, dass er für Rechenzentren, Wasserstoff und Industrie kein Engpass mehr ist.",
    "stand": "Nicht erreicht. Rechenzentren: rund 485 TWh 2025, laut IEA rund 950 TWh 2030; Transformatoren über 160 Wochen Lieferzeit.",
@@ -1300,7 +1313,6 @@
    "dg": "Kraftwerke und Netze brauchen Jahrzehnte.",
    "vorne": [],
    "b": [
-    "ef3",
     "en1",
     "en2"
    ]
@@ -1354,7 +1366,7 @@
    "id": "f7",
    "neu": "Bau, Pflege, Landwirtschaft, Haushalt; Arbeit auf Mond und Asteroiden.",
    "s": 5,
-   "z": 13.5,
+   "z": 10.5,
    "ast": "P",
    "st": "offen",
    "t": "Allgemeine Roboter-Intelligenz",
@@ -1369,12 +1381,12 @@
    "vorne": [],
    "b": [
     "f5",
-    "bau",
-    "drohne",
-    "av",
     "b5",
     "sd",
     "z"
+   ],
+   "h": [
+    "en"
    ]
   },
   {
@@ -1404,7 +1416,7 @@
    "id": "w4",
    "neu": "Rohstoffe, die auf der Erde knapp sind; Treibstoff und Industrie im All.",
    "s": 5,
-   "z": 16,
+   "z": 16.0,
    "ast": "P",
    "st": "offen",
    "t": "Rohstoffe aus dem All",
@@ -1421,6 +1433,28 @@
     "w3",
     "b5",
     "f7"
+   ]
+  },
+  {
+   "id": "all",
+   "neu": "Wer im All abbaut, baut, tankt und überwacht, bestimmt dort die Regeln.",
+   "s": 6,
+   "z": 15.5,
+   "ast": "P",
+   "st": "offen",
+   "end": true,
+   "t": "Vorherrschaft im All",
+   "k": "Ein Staat oder Bündnis kann im All dauerhaft abbauen, bauen und tanken und kontrolliert damit Zugang, Bahnen und Rohstoffe.",
+   "stand": "Nicht erreicht.",
+   "q": "",
+   "tier": "",
+   "link": "",
+   "v": "Rohstoffe, Satelliten und Raumfahrt hängen davon ab, wer dort Fuß fasst.",
+   "d": "langsam",
+   "dg": "Abbaurechte umstritten: Artemis Accords gegen ILRS (China, Russland).",
+   "vorne": [],
+   "b": [
+    "w4"
    ]
   }
  ],

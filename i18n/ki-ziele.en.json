@@ -328,7 +328,7 @@
 "Ausbau": "Expansion",
 "Bewährung": "Proving",
 "Große Simulatoren": "Large simulators",
-"Endziele": "End goals",
+"Fernziele": "Distant goals",
 "Vereinigtes Königreich": "United Kingdom",
 "Europa": "Europe",
 "Deutschland": "Germany",
@@ -442,7 +442,6 @@
 "Keine Anlageberatung.": "Not investment advice.",
 "Diese Seite ordnet Forschungsziele.": "This page orders research goals.",
 "Karte schließen": "Close card",
-"Endziel": "End goal",
 "lange": "long",
 "kurz": "short",
 "Erreicht, wenn": "Achieved when",
@@ -473,5 +472,12 @@
 "KI-Hacker, -Waffen, -Spione": "AI hackers, weapons, spies",
 "Angriff, Abwehr, Spionage und Waffensysteme laufen ohne Menschen; KI plant und handelt dabei selbstständig, und die eigenen Netze halten KI-Angriffen stand.": "Attack, defence, espionage and weapon systems run without people; the AI plans and acts on its own, and one's own networks withstand AI attacks.",
 "Stromnetze, Banken und Behörden, die sich selbst verteidigen, und Aufklärung ohne menschliche Agenten.": "Power grids, banks and authorities that defend themselves, and intelligence gathering without human agents.",
-"Greifbare Ziele der KI-Forschung, je mit einem Kriterium, ab wann es erreicht ist, dem belegten Stand und den Staaten und Firmen, die vorne liegen. Die Simulatoren wachsen zusammen: der Bio-Chemie-Simulator führt zur Medizin von der Gen-Therapie bis zur Langlebigkeit, der Physik-Simulator zur allgemeinen Roboter-Intelligenz und mit ihr zu Rohstoffen aus dem All, der IT-Ast mit selbstständig denkender KI zu KI-Hackern, -Waffen und -Spionen, und alle zusammen zum Realitätssimulator.": "Tangible goals of AI research, each with a criterion for when it is achieved, the documented status and the states and companies that are ahead. The simulators grow together: the bio-chemistry simulator leads to medicine, from gene therapy to longevity; the physics simulator to general robot intelligence and with it to raw materials from space; the IT branch, with independently thinking AI, to AI hackers, weapons and spies; and all of them together to the reality simulator."
+"Greifbare Ziele der KI-Forschung, je mit einem Kriterium, ab wann es erreicht ist, dem belegten Stand und den Staaten und Firmen, die vorne liegen. Die Simulatoren wachsen zusammen: der Bio-Chemie-Simulator führt zur Medizin von der Gen-Therapie bis zur Langlebigkeit, der Physik-Simulator zur allgemeinen Roboter-Intelligenz und mit ihr zu Rohstoffen aus dem All, der IT-Ast mit selbstständig denkender KI zu KI-Hackern, -Waffen und -Spionen, und alle zusammen zum Realitätssimulator.": "Tangible goals of AI research, each with a criterion for when it is achieved, the documented status and the states and companies that are ahead. The simulators grow together: the bio-chemistry simulator leads to medicine, from gene therapy to longevity; the physics simulator to general robot intelligence and with it to raw materials from space; the IT branch, with independently thinking AI, to AI hackers, weapons and spies; and all of them together to the reality simulator.",
+"Vorherrschaft im All": "Space dominance",
+"Wer im All abbaut, baut, tankt und überwacht, bestimmt dort die Regeln.": "Whoever mines, builds, refuels and watches in space sets the rules there.",
+"Ein Staat oder Bündnis kann im All dauerhaft abbauen, bauen und tanken und kontrolliert damit Zugang, Bahnen und Rohstoffe.": "A state or alliance can mine, build and refuel in space for the long term, and so controls access, orbits and raw materials.",
+"Rohstoffe, Satelliten und Raumfahrt hängen davon ab, wer dort Fuß fasst.": "Raw materials, satellites and spaceflight depend on who gains a foothold there.",
+"beschleunigt, nicht nötig": "speeds up, not needed",
+"Schneller mit": "Faster with",
+"Beschleunigt": "Speeds up"
 }

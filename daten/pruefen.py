@@ -38,6 +38,10 @@ def fehler(d):
         for c, _ in n.get("vorne", []):
             if c not in laender:
                 err.append(f"{name}: Land '{c}' unbekannt")
+        for b in n.get("h", []):   # h = speeds it up, not needed (dashed line)
+            if b not in by: err.append(f"{name}: beschleunigendes Ziel '{b}' gibt es nicht")
+            elif by[b]["s"] > n["s"]: err.append(f"{name} wird von '{by[b]['t']}' beschleunigt, das liegt nicht davor")
+            elif b in n.get("b", []): err.append(f"{name}: '{b}' steht in b und h")
         for b in n.get("b", []):
             a = by.get(b)
             if a is None:
