@@ -1233,14 +1233,14 @@
   },
   {
    "id": "h4",
-   "neu": "Stromnetze, Banken und Behörden, die sich selbst verteidigen.",
+   "neu": "Stromnetze, Banken und Behörden, die sich selbst verteidigen, und Aufklärung ohne menschliche Agenten.",
    "s": 6,
    "z": 5.5,
    "ast": "H",
    "st": "offen",
    "end": true,
-   "t": "KI-Hacker",
-   "k": "Angriff und Abwehr ganzer Netze laufen ohne Menschen; die eigenen Netze halten KI-Angriffen stand.",
+   "t": "KI-Hacker, -Waffen, -Spione",
+   "k": "Angriff, Abwehr, Spionage und Waffensysteme laufen ohne Menschen; KI plant und handelt dabei selbstständig, und die eigenen Netze halten KI-Angriffen stand.",
    "stand": "Nicht erreicht. Die Übungen des UK AISI hatten keine aktiven Verteidiger.",
    "q": "UK AI Security Institute (laut Suchergebnis)",
    "tier": "1a",
@@ -1251,7 +1251,8 @@
    "vorne": [],
    "b": [
     "h3",
-    "hq"
+    "hq",
+    "sd"
    ]
   },
   {
@@ -1372,7 +1373,8 @@
     "drohne",
     "av",
     "b5",
-    "sd"
+    "sd",
+    "z"
    ]
   },
   {
@@ -1417,7 +1419,8 @@
    "vorne": [],
    "b": [
     "w3",
-    "b5"
+    "b5",
+    "f7"
    ]
   }
  ],
