@@ -755,14 +755,14 @@
   },
   {
    "id": "dt",
-   "neu": "Wache Patienten im scheinbaren Koma werden erkannt.",
-   "s": 3,
+   "neu": "Wache Patienten im scheinbaren Koma werden erkannt; bei Maschinen ein Schritt zur selbstständig denkenden KI (Annahme).",
+   "s": 4,
    "z": 2,
    "ast": "A",
    "st": "teilweise",
    "t": "Bewusstsein messen",
-   "k": "Ein Test erkennt Bewusstsein unabhängig vom Verhalten, über Theorien hinweg bestätigt und in der Klinik.",
-   "stand": "25 % der Patienten ohne sichtbare Reaktion führen laut fMRT oder EEG Aufgaben im Kopf aus (NEJM 2024). Der direkte Test der zwei führenden Theorien bestätigte keine ganz (Nature 2025).",
+   "k": "Ein Test erkennt Bewusstsein unabhängig vom Verhalten, bei Patienten und bei KI-Systemen, über Theorien hinweg bestätigt.",
+   "stand": "25 % der Patienten ohne sichtbare Reaktion führen laut fMRT oder EEG Aufgaben im Kopf aus (NEJM 2024). Der direkte Test der zwei führenden Theorien bestätigte keine ganz (Nature 2025). Bei KI liefert die Indikator-Methode (Trends in Cognitive Sciences 2025) Wahrscheinlichkeiten, keinen Beweis.",
    "q": "Bodien et al., NEJM 2024; Cogitate Consortium, Nature 2025",
    "tier": "2",
    "link": "https://doi.org/10.1056/NEJMoa2400645",
@@ -784,7 +784,8 @@
     ]
    ],
    "b": [
-    "d1"
+    "d1",
+    "d3"
    ]
   },
   {
@@ -1175,20 +1176,20 @@
   },
   {
    "id": "w3",
-   "neu": "Metalle und Rohstoffe von Asteroiden und Mond.",
+   "neu": "Metalle, Wasser und Treibstoff von Mond und Asteroiden; Industrie im All.",
    "s": 5,
    "z": 15.0,
    "ast": "P",
    "st": "offen",
-   "t": "Robotischer Abbau im All",
-   "k": "Roboter bauen auf Mond oder Asteroid Material in Tonnen ab und verarbeiten es weitgehend selbst.",
+   "t": "Abbau im All",
+   "k": "Roboter bauen auf Mond oder Asteroiden Rohstoffe in industrieller Menge ab und verarbeiten sie weitgehend selbst, billiger als von der Erde gebracht.",
    "stand": "Bisher nur Gramm: 122 g Sauerstoff auf dem Mars (MOXIE), 121,6 g vom Asteroiden Bennu, 1935 g von der Mondrückseite. Erste Abbau-Missionen scheiterten 2025 (AstroForge, ispace).",
    "q": "NASA; CNSA; AstroForge (laut Suchergebnis)",
    "tier": "1a",
    "link": "https://science.nasa.gov/blogs/osiris-rex/2024/02/15/nasa-announces-osiris-rex-bulk-sample-mass/",
-   "v": "Metalle, Wasser und Helium-3 außerhalb der Erde.",
+   "v": "Treibstoff, Baustoff und Metalle für Industrie im All.",
    "d": "langsam",
-   "dg": "Wer zuerst abbaut, schafft Fakten (eigene Einschätzung).",
+   "dg": "Abbaurechte umstritten: Artemis Accords gegen ILRS (China, Russland); wer zuerst abbaut, schafft Fakten (eigene Einschätzung).",
    "vorne": [
     [
      "US",
@@ -1208,7 +1209,8 @@
     "av",
     "f7",
     "bau",
-    "en"
+    "en",
+    "b5"
    ],
    "h": [
     "ef3"
@@ -1233,7 +1235,7 @@
    "vorne": [],
    "b": [
     "a7",
-    "bw",
+    "dt",
     "kl"
    ],
    "h": [
@@ -1342,28 +1344,6 @@
    ]
   },
   {
-   "id": "bw",
-   "neu": "Ein Schritt zur selbstständig denkenden KI: ein System, das sich selbst und seine Lage erfasst, kann eigene Ziele verfolgen (Annahme).",
-   "s": 4,
-   "z": 2,
-   "ast": "A",
-   "st": "offen",
-   "t": "Maschinenbewusstsein",
-   "k": "Fachleute verschiedener Schulen schreiben einem KI-System anhand geprüfter Indikatoren Bewusstsein zu; ob das prüfbar ist, ist umstritten.",
-   "stand": "Nicht messbar. Die Indikator-Methode (Trends in Cognitive Sciences 2025) liefert Wahrscheinlichkeiten, keinen Beweis.",
-   "q": "Butlin et al., Trends in Cognitive Sciences 2025",
-   "tier": "2",
-   "link": "https://doi.org/10.1016/j.tics.2025.10.011",
-   "v": "Zwischenschritt zum selbstständigen Arbeiten (Annahme); ein Leistungsvorteil ist bisher nicht belegt. Wer es messen kann, setzt die Regeln (eigene Einschätzung).",
-   "d": "mittel",
-   "dg": "Eher eine Frage von Regeln als von Vorsprung.",
-   "vorne": [],
-   "b": [
-    "d3",
-    "dt"
-   ]
-  },
-  {
    "id": "f7",
    "neu": "Bau, Pflege, Landwirtschaft, Haushalt; Arbeit auf Mond und Asteroiden.",
    "s": 5,
@@ -1414,29 +1394,6 @@
    ]
   },
   {
-   "id": "w4",
-   "neu": "Rohstoffe, die auf der Erde knapp sind; Treibstoff und Industrie im All.",
-   "s": 5,
-   "z": 16.0,
-   "ast": "P",
-   "st": "offen",
-   "t": "Rohstoffe aus dem All",
-   "k": "Rohstoffe aus dem All werden in industrieller Menge genutzt und sind billiger als von der Erde gebrachte.",
-   "stand": "Nicht erreicht.",
-   "q": "",
-   "tier": "",
-   "link": "",
-   "v": "Treibstoff, Baustoff und Metalle für Industrie im All.",
-   "d": "langsam",
-   "dg": "Abbaurechte umstritten: Artemis Accords gegen ILRS (China, Russland).",
-   "vorne": [],
-   "b": [
-    "w3",
-    "b5",
-    "f7"
-   ]
-  },
-  {
    "id": "all",
    "neu": "Wer im All abbaut, baut, tankt und überwacht, bestimmt dort die Regeln.",
    "s": 6,
@@ -1455,7 +1412,7 @@
    "dg": "Abbaurechte umstritten: Artemis Accords gegen ILRS (China, Russland).",
    "vorne": [],
    "b": [
-    "w4"
+    "w3"
    ]
   }
  ],
