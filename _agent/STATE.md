@@ -3,8 +3,8 @@
 This file is the update log for the automated nightly maintenance of this site. It is not linked from the page and,
 because it sits in a folder that starts with an underscore, GitHub Pages (Jekyll) does not publish it.
 
-- Last nightly check: 2026-12-10
-- Last change to the page: 2026-12-10
+- Last nightly check: 2026-12-15
+- Last change to the page: 2026-12-15
 - Sections checked in the last run: generation profiles: Meldungen
 
 ## What this page covers
@@ -15,6 +15,8 @@ One German page: timeline, comparison table (8 generations x 22 features), one p
 
 - 2026-11-16 [NVIDIA Vera Rubin NVL72 Achieves up to 2x Blackwell Ultra Performance in MLPerf Training v6.1](https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-achieves-up-to-2x-blackwell-ultra-performance-in-mlperf-training-v6-1/) (Nvidia Technical Blog)
 - 2026-12-08 [Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell](https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/) (Nvidia Technical Blog)
+- 2026-12-14 [NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin](https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/) (Nvidia Technical Blog)
+- 2026-10-22 [Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes](https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/) (Nvidia Technical Blog)
 
 ## Open items: candidate news not yet added
 
@@ -49,8 +51,8 @@ One German page: timeline, comparison table (8 generations x 22 features), one p
 
 <!-- state-json
 {
- "last_run": "2026-12-10",
- "last_update": "2026-12-10",
+ "last_run": "2026-12-15",
+ "last_update": "2026-12-15",
  "sections_checked": [
   "generation profiles: Meldungen"
  ],
@@ -65,6 +67,18 @@ One German page: timeline, comparison table (8 generations x 22 features), one p
    "date": "2026-12-08",
    "title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell",
    "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+   "feed": "Nvidia Technical Blog"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "NVIDIA TensorRT LLM Delivers Fastest MLPerf v6.1 RL Training on NVIDIA Vera Rubin",
+   "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+   "feed": "Nvidia Technical Blog"
+  },
+  {
+   "date": "2026-10-22",
+   "title": "Running Frontier-Class AI Models Across 8 NVIDIA DGX Spark Nodes",
+   "url": "https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/",
    "feed": "Nvidia Technical Blog"
   }
  ],
@@ -84,6 +98,22 @@ One German page: timeline, comparison table (8 generations x 22 features), one p
     "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
     "quelle": "Nvidia Technical Blog",
     "text_en": "NVIDIA announces it is optimising Amazon Ergo for Vera Rubin and Blackwell: up to 89,500 tokens per second per GPU and 6.5 million tokens per second in Vera Rubin NVL72. Amazon Ergo is available on Hugging Face under an open-weights licence."
+   },
+   {
+    "datum": "2026-12-14",
+    "text": "Nvidia gibt bekannt, dass TensorRT LLM als Rollout-Engine auf Nvidia Vera Rubin im MLPerf-Training-v6.1-GRPO-Benchmark die schnellsten Trainingszeiten erreicht: 28,47 Minuten bei 56 GPUs und 24,82 Minuten bei 64 GPUs.",
+    "text_en": "Nvidia announced that TensorRT LLM as rollout engine on Nvidia Vera Rubin achieved the fastest training times in the MLPerf Training v6.1 GRPO benchmark: 28.47 minutes at 56 GPUs and 24.82 minutes at 64 GPUs.",
+    "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+    "quelle": "Nvidia Technical Blog"
+   }
+  ],
+  "blackwell": [
+   {
+    "datum": "2026-10-22",
+    "text": "Nvidia kuendigt offiziellen Support fuer Acht-Knoten-Cluster des DGX Spark an, der den vereinheitlichten Speicher auf 1 TB skaliert. Der Support in Nvidia Sync soll bis Ende des Jahres verfuegbar werden.",
+    "text_en": "Nvidia announced official support for eight-node DGX Spark clusters, scaling unified memory to 1 TB. Support in Nvidia Sync is coming by the end of the year.",
+    "url": "https://developer.nvidia.com/blog/running-frontier-class-ai-models-across-8-nvidia-dgx-spark-nodes/",
+    "quelle": "Nvidia Technical Blog"
    }
   ]
  }
